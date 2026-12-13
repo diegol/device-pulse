@@ -1,0 +1,74 @@
+{
+  "statements": [
+    {
+      "name": "phase2-explain-input-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.112501243S",
+        "end_time": "2026-12-12T10:08:53.882101243Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:08:53.865235421Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T10:08:53.849387Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-input-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [7]\n  +- StreamCalc [6]\n    +- StreamGlobalWindowAggregate [5]\n      +- StreamExchange [4]\n        +- StreamLocalWindowAggregate [3]\n          +- StreamCalc [2]\n            +- StreamTableSourceScan [1]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[7] StreamSink\nTable: Foreground\nChangelog mode: append\nState size: low\n\n== Warnings ==\n\nModerate for entire query: This EXPLAIN was run on a SELECT statement without a target table. The sink configuration affects the effective query plan, including changelog mode and upsert key handling. Warnings about the full pipeline are only shown when a sink is included. For a complete analysis, use EXPLAIN INSERT INTO <sink> SELECT ... instead.\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-explain-state-v1",
+      "status": {
+        "detail": "SQL validation failed. Error from line 76, column 5 to line 76, column 8.\n\nCaused by: ROW/RANGE not allowed with RANK, DENSE_RANK or ROW_NUMBER functions",
+        "duration": "PT0.043285266S",
+        "end_time": "2026-12-12T10:08:56.678212266Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:08:56.65966429Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      }
+    }
+  ],
+  "kafka_publications": 0
+}

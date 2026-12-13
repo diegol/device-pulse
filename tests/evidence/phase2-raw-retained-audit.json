@@ -1,0 +1,1822 @@
+{
+  "run_id": "p2raw-5951183910e1",
+  "published": 0,
+  "records": [
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 2,
+      "offset": 2,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-17"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 11,
+      "offset": 8,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-0"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 1,
+      "offset": 2,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-10"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 3,
+      "offset": 7,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-19"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 3,
+      "offset": 8,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-13"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 3,
+      "offset": 9,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-4"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 11,
+      "offset": 76,
+      "value": {
+        "event_id": "p2raw-5951183910e1-13",
+        "device_id": "p2raw-5951183910e1-progress-5",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 13,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 11,
+      "offset": 77,
+      "value": {
+        "event_id": "p2raw-5951183910e1-25",
+        "device_id": "p2raw-5951183910e1-progress-5",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 25,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 208,
+      "value": {
+        "event_id": "p2raw-5951183910e1-0",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 0,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 90.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 209,
+      "value": {
+        "event_id": "p2raw-5951183910e1-1",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 1,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 91.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 210,
+      "value": {
+        "event_id": "p2raw-5951183910e1-2",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 2,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 92.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 211,
+      "value": {
+        "event_id": "p2raw-5951183910e1-3",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 3,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 85.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 212,
+      "value": {
+        "event_id": "p2raw-5951183910e1-4",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 4,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 86.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 213,
+      "value": {
+        "event_id": "p2raw-5951183910e1-5",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 5,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 87.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 214,
+      "value": {
+        "event_id": "p2raw-5951183910e1-6",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 6,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 95.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 215,
+      "value": {
+        "event_id": "p2raw-5951183910e1-7",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 7,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 96.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 216,
+      "value": {
+        "event_id": "p2raw-5951183910e1-8",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 8,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 97.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 217,
+      "value": {
+        "event_id": "p2raw-5951183910e1-19",
+        "device_id": "p2raw-5951183910e1-progress-19",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 19,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 1,
+      "offset": 218,
+      "value": {
+        "event_id": "p2raw-5951183910e1-31",
+        "device_id": "p2raw-5951183910e1-progress-19",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 31,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 4,
+      "offset": 6,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-7"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 4,
+      "offset": 7,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-28"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 5,
+      "offset": 1,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-1"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 5,
+      "offset": 2,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-8"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 10,
+      "offset": 301,
+      "value": {
+        "event_id": "p2raw-5951183910e1-10",
+        "device_id": "p2raw-5951183910e1-progress-1",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 10,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 10,
+      "offset": 302,
+      "value": {
+        "event_id": "p2raw-5951183910e1-22",
+        "device_id": "p2raw-5951183910e1-progress-1",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 22,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 11,
+      "offset": 185,
+      "value": {
+        "event_id": "p2raw-5951183910e1-13",
+        "device_id": "p2raw-5951183910e1-progress-5",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 13,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 11,
+      "offset": 186,
+      "value": {
+        "event_id": "p2raw-5951183910e1-25",
+        "device_id": "p2raw-5951183910e1-progress-5",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 25,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 9,
+      "offset": 343,
+      "value": {
+        "event_id": "p2raw-5951183910e1-12",
+        "device_id": "p2raw-5951183910e1-progress-4",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 12,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 9,
+      "offset": 344,
+      "value": {
+        "event_id": "p2raw-5951183910e1-24",
+        "device_id": "p2raw-5951183910e1-progress-4",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 24,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 7,
+      "offset": 442,
+      "value": {
+        "event_id": "p2raw-5951183910e1-14",
+        "device_id": "p2raw-5951183910e1-progress-7",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 14,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 7,
+      "offset": 443,
+      "value": {
+        "event_id": "p2raw-5951183910e1-26",
+        "device_id": "p2raw-5951183910e1-progress-7",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 26,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 8,
+      "offset": 291,
+      "value": {
+        "event_id": "p2raw-5951183910e1-20",
+        "device_id": "p2raw-5951183910e1-progress-28",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 20,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 8,
+      "offset": 292,
+      "value": {
+        "event_id": "p2raw-5951183910e1-32",
+        "device_id": "p2raw-5951183910e1-progress-28",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 32,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 0,
+      "offset": 489,
+      "value": {
+        "event_id": "p2raw-5951183910e1-9",
+        "device_id": "p2raw-5951183910e1-progress-0",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 9,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 0,
+      "offset": 490,
+      "value": {
+        "event_id": "p2raw-5951183910e1-21",
+        "device_id": "p2raw-5951183910e1-progress-0",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471074,
+        "seq": 21,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 3,
+      "offset": 385,
+      "value": {
+        "event_id": "p2raw-5951183910e1-17",
+        "device_id": "p2raw-5951183910e1-progress-13",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 17,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 3,
+      "offset": 386,
+      "value": {
+        "event_id": "p2raw-5951183910e1-29",
+        "device_id": "p2raw-5951183910e1-progress-13",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 29,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 0,
+      "offset": 6,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-5"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 4,
+      "offset": 549,
+      "value": {
+        "event_id": "p2raw-5951183910e1-11",
+        "device_id": "p2raw-5951183910e1-progress-2",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 11,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 4,
+      "offset": 550,
+      "value": {
+        "event_id": "p2raw-5951183910e1-23",
+        "device_id": "p2raw-5951183910e1-progress-2",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 23,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 546,
+      "value": {
+        "event_id": "p2raw-5951183910e1-0",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 0,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 90.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 547,
+      "value": {
+        "event_id": "p2raw-5951183910e1-1",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 1,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 91.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 548,
+      "value": {
+        "event_id": "p2raw-5951183910e1-2",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 2,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 92.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 549,
+      "value": {
+        "event_id": "p2raw-5951183910e1-3",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 3,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 85.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 550,
+      "value": {
+        "event_id": "p2raw-5951183910e1-4",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 4,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 86.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 551,
+      "value": {
+        "event_id": "p2raw-5951183910e1-5",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 5,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "memory",
+        "metric_value": 87.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 552,
+      "value": {
+        "event_id": "p2raw-5951183910e1-6",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261000,
+        "seq": 6,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 95.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 553,
+      "value": {
+        "event_id": "p2raw-5951183910e1-7",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261001,
+        "seq": 7,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 96.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 554,
+      "value": {
+        "event_id": "p2raw-5951183910e1-8",
+        "device_id": "p2raw-5951183910e1-case",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073261002,
+        "seq": 8,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "disk_space_used",
+        "metric_value": 97.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 555,
+      "value": {
+        "event_id": "p2raw-5951183910e1-19",
+        "device_id": "p2raw-5951183910e1-progress-19",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 19,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 1,
+      "offset": 556,
+      "value": {
+        "event_id": "p2raw-5951183910e1-31",
+        "device_id": "p2raw-5951183910e1-progress-19",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 31,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 5,
+      "offset": 726,
+      "value": {
+        "event_id": "p2raw-5951183910e1-16",
+        "device_id": "p2raw-5951183910e1-progress-10",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 16,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 5,
+      "offset": 727,
+      "value": {
+        "event_id": "p2raw-5951183910e1-28",
+        "device_id": "p2raw-5951183910e1-progress-10",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 28,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 2,
+      "offset": 746,
+      "value": {
+        "event_id": "p2raw-5951183910e1-15",
+        "device_id": "p2raw-5951183910e1-progress-8",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 15,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 2,
+      "offset": 747,
+      "value": {
+        "event_id": "p2raw-5951183910e1-27",
+        "device_id": "p2raw-5951183910e1-progress-8",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 27,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 7,
+      "offset": 1086,
+      "value": {
+        "event_id": "p2raw-5951183910e1-14",
+        "device_id": "p2raw-5951183910e1-progress-7",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 14,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 7,
+      "offset": 1087,
+      "value": {
+        "event_id": "p2raw-5951183910e1-26",
+        "device_id": "p2raw-5951183910e1-progress-7",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 26,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 4,
+      "offset": 226,
+      "value": {
+        "event_id": "p2raw-5951183910e1-11",
+        "device_id": "p2raw-5951183910e1-progress-2",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 11,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 4,
+      "offset": 227,
+      "value": {
+        "event_id": "p2raw-5951183910e1-23",
+        "device_id": "p2raw-5951183910e1-progress-2",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 23,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 0,
+      "offset": 1118,
+      "value": {
+        "event_id": "p2raw-5951183910e1-9",
+        "device_id": "p2raw-5951183910e1-progress-0",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 9,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 0,
+      "offset": 1119,
+      "value": {
+        "event_id": "p2raw-5951183910e1-21",
+        "device_id": "p2raw-5951183910e1-progress-0",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471074,
+        "seq": 21,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 9,
+      "offset": 839,
+      "value": {
+        "event_id": "p2raw-5951183910e1-12",
+        "device_id": "p2raw-5951183910e1-progress-4",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 12,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 9,
+      "offset": 840,
+      "value": {
+        "event_id": "p2raw-5951183910e1-24",
+        "device_id": "p2raw-5951183910e1-progress-4",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 24,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 6,
+      "offset": 1018,
+      "value": {
+        "event_id": "p2raw-5951183910e1-18",
+        "device_id": "p2raw-5951183910e1-progress-17",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 18,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 6,
+      "offset": 1019,
+      "value": {
+        "event_id": "p2raw-5951183910e1-30",
+        "device_id": "p2raw-5951183910e1-progress-17",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 30,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "partition": 6,
+      "offset": 3,
+      "value": {
+        "window_start": 1797073380000,
+        "window_end": 1797073440000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-5951183910e1-progress-2"
+        },
+        "value": 10.0,
+        "sample_count": 1
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 5,
+      "offset": 281,
+      "value": {
+        "event_id": "p2raw-5951183910e1-16",
+        "device_id": "p2raw-5951183910e1-progress-10",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 16,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 5,
+      "offset": 282,
+      "value": {
+        "event_id": "p2raw-5951183910e1-28",
+        "device_id": "p2raw-5951183910e1-progress-10",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 28,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 3,
+      "offset": 926,
+      "value": {
+        "event_id": "p2raw-5951183910e1-17",
+        "device_id": "p2raw-5951183910e1-progress-13",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 17,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 3,
+      "offset": 927,
+      "value": {
+        "event_id": "p2raw-5951183910e1-29",
+        "device_id": "p2raw-5951183910e1-progress-13",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 29,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 2,
+      "offset": 308,
+      "value": {
+        "event_id": "p2raw-5951183910e1-15",
+        "device_id": "p2raw-5951183910e1-progress-8",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 15,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 2,
+      "offset": 309,
+      "value": {
+        "event_id": "p2raw-5951183910e1-27",
+        "device_id": "p2raw-5951183910e1-progress-8",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471076,
+        "seq": 27,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 8,
+      "offset": 725,
+      "value": {
+        "event_id": "p2raw-5951183910e1-20",
+        "device_id": "p2raw-5951183910e1-progress-28",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 20,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 8,
+      "offset": 726,
+      "value": {
+        "event_id": "p2raw-5951183910e1-32",
+        "device_id": "p2raw-5951183910e1-progress-28",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 32,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 10,
+      "offset": 725,
+      "value": {
+        "event_id": "p2raw-5951183910e1-10",
+        "device_id": "p2raw-5951183910e1-progress-1",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 10,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.raw",
+      "partition": 10,
+      "offset": 726,
+      "value": {
+        "event_id": "p2raw-5951183910e1-22",
+        "device_id": "p2raw-5951183910e1-progress-1",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471075,
+        "seq": 22,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 6,
+      "offset": 435,
+      "value": {
+        "event_id": "p2raw-5951183910e1-18",
+        "device_id": "p2raw-5951183910e1-progress-17",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073439000,
+        "seq": 18,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    },
+    {
+      "topic": "telemetry.validated",
+      "partition": 6,
+      "offset": 436,
+      "value": {
+        "event_id": "p2raw-5951183910e1-30",
+        "device_id": "p2raw-5951183910e1-progress-17",
+        "tenant_id": "t-1",
+        "site_id": "poc-site",
+        "site_tag": "outdoor",
+        "device_type": "opt",
+        "ts_device": 1797073471077,
+        "seq": 30,
+        "labels": {
+          "app": "pos-service"
+        },
+        "conn": null,
+        "location": null,
+        "metric_name": "cpu",
+        "metric_value": 10.0,
+        "unit": "percent"
+      }
+    }
+  ],
+  "counts": {
+    "telemetry.raw": 33,
+    "telemetry.validated": 33,
+    "telemetry.late": 0,
+    "telemetry.dlq": 0,
+    "metrics.aggregated.scalar": 12
+  },
+  "validated_partitions": {
+    "11": 2,
+    "1": 11,
+    "10": 2,
+    "9": 2,
+    "7": 2,
+    "8": 2,
+    "0": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "2": 2,
+    "6": 2
+  },
+  "bounded_scan_complete": true
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "p2raw-5951183910e1",
+  "status": "failed",
+  "enqueued": 33,
+  "published": 33,
+  "budget": 33,
+  "readiness_history": [
+    {
+      "elapsed_seconds": 3.11,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    },
+    {
+      "elapsed_seconds": 8.41,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    }
+  ],
+  "decoded_output": [],
+  "not_covered": [
+    "late-after-watermark",
+    "managed restart",
+    "cold replay",
+    "load/cost"
+  ],
+  "error": "TimeoutError: raw-to-alert outputs incomplete"
+}

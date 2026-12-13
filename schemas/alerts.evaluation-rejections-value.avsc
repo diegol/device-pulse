@@ -1,0 +1,13 @@
+{
+  "type": "record", "name": "RejectedAlertInput", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "metric_name", "type": "string"},
+    {"name": "device_id", "type": ["null", "string"], "default": null},
+    {"name": "rule_id", "type": "string"},
+    {"name": "evaluation_start", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "evaluation_end", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "reason_code", "type": "string"},
+    {"name": "record_count", "type": "long"},
+    {"name": "recorded_at", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

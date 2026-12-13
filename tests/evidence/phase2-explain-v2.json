@@ -1,0 +1,74 @@
+{
+  "statements": [
+    {
+      "name": "phase2-explain-state-v2",
+      "status": {
+        "detail": "",
+        "duration": "PT0.147943951S",
+        "end_time": "2026-12-12T10:14:24.909916951Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:14:24.893221797Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T10:14:24.875916Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-state-v2/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [13]\n  +- StreamCalc [12]\n    +- StreamJoin [11]\n      +- StreamExchange [7]\n      :  +- StreamCalc [6]\n      :    +- StreamGlobalWindowAggregate [5]\n      :      +- StreamExchange [4]\n      :        +- StreamLocalWindowAggregate [3]\n      :          +- StreamCalc [2]\n      :            +- StreamTableSourceScan [1]\n      +- StreamExchange [10]\n        +- StreamCalc [9]\n          +- StreamValues [8]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[8] StreamValues\nChangelog mode: append\nState size: low\n\n[11] StreamJoin\nChangelog mode: append\nState size: high\nState TTL: never\n\n[13] StreamSink\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.state`\nPrimary key: (key_rule_id,key_device_id)\nChangelog mode: upsert\nState size: low\nKey format: avro-registry\nKey registry schemas: (:.:alerts.state/100008)\nValue format: avro-registry\nValue registry schemas: (:.:alerts.state/100011)\n\n== Warnings ==\n\nCritical for entire query: Your query includes one or more highly state-intensive operators but does not set a time-to-live (TTL) value, which means that the system potentially needs to store an infinite amount of state. This can result in a DEGRADED statement and higher CFU consumption. If possible, change your query to use a different operator, or set a time-to-live (TTL) value. For more information, see https://cnfl.io/high_state_intensive_operators.\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-explain-events-v2",
+      "status": {
+        "detail": "Table sink 'confluent-telemetry-signals.confluent-telemetry-signals-cluster.alerts.events' does not support consuming update and delete changes. Use a table with a retract changelog mode, or with a PRIMARY KEY and an upsert changelog mode, or change the query so that it only produces inserts. Produced by node: OverAggregate(partitionBy=[device_id, rule_id0], orderBy=[event_time ASC], window=[ RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW], select=[event_time, evaluation_start, evaluation_end, metric_name, device_id, observed_value, sample_count, rule_id0, description, threshold, $10, $11, $12, $13, LAG($11, 1, _UTF-16LE'INSUFFICIENT_DATA') AS w0$o0])",
+        "duration": "PT0.214327738S",
+        "end_time": "2026-12-12T10:14:27.918681738Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:14:27.793205411Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      }
+    }
+  ],
+  "kafka_publications": 0
+}

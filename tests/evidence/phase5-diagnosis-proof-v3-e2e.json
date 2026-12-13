@@ -1,0 +1,58 @@
+{
+  "proof": "phase5-e2e-raw-to-diagnosis",
+  "recorded_at": "2026-12-12T21:15:00Z",
+  "run_id": "p2raw-b9007d19d1e2",
+  "device_id": "p2raw-b9007d19d1e2-case",
+  "input_stage": {
+    "description": "45-record raw acceptance run via telemetry-load-simulator + validator (see phase2-raw-acceptance evidence for run id p2raw-b9007d19d1e2)",
+    "published_records": 45,
+    "observed": {
+      "metrics.aggregated.scalar": 3,
+      "alerts.state": 3,
+      "alerts.events": 3,
+      "rejections": 0
+    },
+    "transitions": "3 x INSUFFICIENT_DATA -> ALARM (cpu avg>90, memory avg>85, disk_space_used avg>95, 1-min window 20:59-21:00)"
+  },
+  "runbook_alignment": {
+    "action": "runbook 'disk-capacity' rule_id updated in local Postgres to t-1-disk_space_used-avg-greater-95-1-min",
+    "cdc": "Debezium streamed the update to runbooks.cdc",
+    "materializer": "26 consumed -> 17 upserts, 1 tombstone, 7 ignored, 1 quarantined, 0 errors; runbooks updated"
+  },
+  "device_state": {
+    "description": "3 readings published directly to device.state keyed per metric, ts_device = T-30s (T=1797109313504)",
+    "readings": [
+      {"metric": "disk_space_used", "value": 97.0, "unit": "percent"},
+      {"metric": "ambient_temp", "value": 43.0, "unit": "celsius"},
+      {"metric": "memory", "value": 91.0, "unit": "percent"}
+    ]
+  },
+  "diagnosis": {
+    "trigger_event_id": "alert-transition-v2|t-1-disk_space_used-avg-greater-95-1-min|p2raw-b9007d19d1e2-case|2026-12-12 20:59:00.000|2026-12-12 21:00:00.000|INSUFFICIENT_DATA|ALARM",
+    "command": "diagnosis-agent --event-id <trigger> --max-triggers 1",
+    "snapshots_loaded": {"runbooks": 6, "devices": 3, "alarm_snapshots": 76, "events": 88},
+    "diagnosis_id": "diag-60970dd5c9bf5a29bbec14fe",
+    "matched_runbook_ids": ["disk-capacity"],
+    "model_version": "anthropic.claude-sonnet-4-6(confluent-managed)",
+    "confidence": "high",
+    "real_inference": true,
+    "model_summary": "Critical disk space exhaustion on device p2raw-b9007d19d1e2-case, disk 97% with concurrent memory (91%) and CPU (91%) alarms — broad resource pressure, likely unchecked volume growth or failed retention jobs. Cited trigger observed_value 96% vs 95 threshold, all three sibling ALARM snapshots, ambient_temp 43C at outdoor site, and the disk-capacity runbook.",
+    "outputs_verified": {
+      "diagnostics.events": "partition 1 offset 2",
+      "diagnostics.device": "partition 3 offset 0 (latest state for device)"
+    },
+    "contract_fields": "probable_cause, confidence, evidence[], recommended_action, matched_runbook_ids, runbook_actions flattened [Check largest consumers; Verify retention jobs], document_links [https://example.test/disk-runbook], evidence_sent JSON with trigger/device_state/alarm_states/history/runbook_library_version, deterministic diagnosis_id = uuid5(trigger_event_id)"
+  },
+  "chain_proven": [
+    "telemetry.raw -> validated -> metrics.aggregated.scalar (existing Phase 1/2 writers)",
+    "scalar -> alerts.state + alerts.events transitions (Phase 2 alert writer)",
+    "runbook edit -> Postgres -> Debezium CDC -> runbooks.cdc -> runbook-materializer -> runbooks (Phase 4 real CDC)",
+    "alerts.events trigger + device.state + alerts.state + runbooks -> deterministic predicate match -> Confluent Managed Model Inference (ML_PREDICT, provider='confluent', no API key) -> diagnostics.events + diagnostics.device (Phase 5)"
+  ],
+  "notes": [
+    "The cpu ALARM trigger for this device is also diagnosable (cpu-thermal + cpu-memory predicates now satisfiable); only the disk trigger was exercised here.",
+    "Per-trigger managed-model latency ~20s bounded Flink statement; cost/latency bounds not yet characterized.",
+    "diagnosis_id deterministic per trigger; the earlier stub and managed records coexist with distinct diagnosis_ids/model_versions."
+  ],
+  "gaps": ["--follow tail mode untested", "multi-tenant isolation untested", "aggregate_history field empty for this device"]
+}

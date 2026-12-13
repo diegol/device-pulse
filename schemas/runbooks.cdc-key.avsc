@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "Key",
+  "namespace": "runbooks.cdc",
+  "fields": [
+    {
+      "name": "runbook_id",
+      "type": "string"
+    }
+  ],
+  "connect.name": "runbooks.cdc.Key",
+  "aliases": [
+    "runbook_simulator.runbook_source.runbooks.Key"
+  ]
+}

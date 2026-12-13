@@ -1,0 +1,270 @@
+{
+  "statements": [
+    {
+      "name": "phase2-inspect-scalar-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.204968747S",
+        "end_time": "2026-12-12T09:47:30.115187747Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T09:47:30.098911923Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "SHOW CREATE TABLE",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "SHOW_CREATE_TABLE",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T09:47:30.072687Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-scalar-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "CREATE TABLE `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar` (\n  `key_metric_name` VARCHAR(2147483647) NOT NULL,\n  `key_period_seconds` INT NOT NULL,\n  `key_tenant_id` VARCHAR(2147483647) NOT NULL,\n  `key_device_id` VARCHAR(2147483647) NOT NULL,\n  `key_device_type` VARCHAR(2147483647) NOT NULL,\n  `key_site_tag` VARCHAR(2147483647) NOT NULL,\n  `key_app` VARCHAR(2147483647) NOT NULL,\n  `window_start` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `window_end` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `period_seconds` INT NOT NULL,\n  `metric_name` VARCHAR(2147483647) NOT NULL,\n  `source_metric_name` VARCHAR(2147483647) NOT NULL,\n  `statistic` VARCHAR(2147483647) NOT NULL,\n  `unit` VARCHAR(2147483647) NOT NULL,\n  `dimensions` MAP<VARCHAR(2147483647) NOT NULL, VARCHAR(2147483647) NOT NULL> NOT NULL,\n  `value` DOUBLE,\n  `sample_count` BIGINT NOT NULL\n)\nDISTRIBUTED BY HASH(`key_metric_name`, `key_period_seconds`, `key_tenant_id`, `key_device_id`, `key_device_type`, `key_site_tag`, `key_app`) INTO 12 BUCKETS\nWITH (\n  'changelog.mode' = 'append',\n  'connector' = 'confluent',\n  'kafka.cleanup-policy' = 'delete',\n  'kafka.compaction.time' = '0 ms',\n  'kafka.max-message-size' = '1048588 bytes',\n  'kafka.message-timestamp-type' = 'create-time',\n  'kafka.retention.size' = '0 bytes',\n  'kafka.retention.time' = '1 d',\n  'key.fields-prefix' = 'key_',\n  'key.format' = 'avro-registry',\n  'scan.bounded.mode' = 'unbounded',\n  'scan.startup.mode' = 'earliest-offset',\n  'value.format' = 'avro-registry'\n)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-inspect-state-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.203710235S",
+        "end_time": "2026-12-12T09:47:32.652587235Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T09:47:32.632475237Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "SHOW CREATE TABLE",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "SHOW_CREATE_TABLE",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T09:47:32.618749Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-state-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "CREATE TABLE `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.state` (\n  `key_rule_id` VARCHAR(2147483647) NOT NULL,\n  `key_device_id` VARCHAR(2147483647) NOT NULL,\n  `rule_id` VARCHAR(2147483647) NOT NULL,\n  `description` VARCHAR(2147483647) NOT NULL,\n  `state` VARCHAR(2147483647) NOT NULL,\n  `updated_at` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_start` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_end` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `metric_name` VARCHAR(2147483647) NOT NULL,\n  `period_seconds` INT NOT NULL,\n  `dimensions` MAP<VARCHAR(2147483647) NOT NULL, VARCHAR(2147483647) NOT NULL> NOT NULL,\n  `statistic` VARCHAR(2147483647) NOT NULL,\n  `observed_value` DOUBLE,\n  `sample_count` BIGINT,\n  `comparison` VARCHAR(2147483647) NOT NULL,\n  `threshold` DOUBLE NOT NULL,\n  `clear_threshold` DOUBLE,\n  `evaluation_periods` INT NOT NULL,\n  `missing_data` VARCHAR(2147483647) NOT NULL,\n  `severity` VARCHAR(2147483647) NOT NULL,\n  CONSTRAINT `PRIMARY` PRIMARY KEY (`key_rule_id`, `key_device_id`) NOT ENFORCED\n)\nDISTRIBUTED BY HASH(`key_rule_id`, `key_device_id`) INTO 6 BUCKETS\nWITH (\n  'changelog.mode' = 'upsert',\n  'connector' = 'confluent',\n  'kafka.cleanup-policy' = 'compact',\n  'kafka.compaction.time' = '0 ms',\n  'kafka.max-message-size' = '1048588 bytes',\n  'kafka.message-timestamp-type' = 'create-time',\n  'kafka.retention.size' = '0 bytes',\n  'kafka.retention.time' = '7 d',\n  'key.fields-prefix' = 'key_',\n  'key.format' = 'avro-registry',\n  'scan.bounded.mode' = 'unbounded',\n  'scan.startup.mode' = 'earliest-offset',\n  'value.format' = 'avro-registry'\n)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-inspect-events-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.181675038S",
+        "end_time": "2026-12-12T09:47:35.217169038Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T09:47:35.201593518Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "SHOW CREATE TABLE",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "SHOW_CREATE_TABLE",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T09:47:35.188685Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-events-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "CREATE TABLE `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.events` (\n  `key_rule_id` VARCHAR(2147483647) NOT NULL,\n  `key_device_id` VARCHAR(2147483647) NOT NULL,\n  `event_id` VARCHAR(2147483647) NOT NULL,\n  `rule_id` VARCHAR(2147483647) NOT NULL,\n  `description` VARCHAR(2147483647) NOT NULL,\n  `from_state` VARCHAR(2147483647) NOT NULL,\n  `to_state` VARCHAR(2147483647) NOT NULL,\n  `reason_code` VARCHAR(2147483647) NOT NULL,\n  `evaluated_at` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_start` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_end` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `metric_name` VARCHAR(2147483647) NOT NULL,\n  `period_seconds` INT NOT NULL,\n  `dimensions` MAP<VARCHAR(2147483647) NOT NULL, VARCHAR(2147483647) NOT NULL> NOT NULL,\n  `statistic` VARCHAR(2147483647) NOT NULL,\n  `observed_value` DOUBLE,\n  `sample_count` BIGINT,\n  `comparison` VARCHAR(2147483647) NOT NULL,\n  `threshold` DOUBLE NOT NULL,\n  `clear_threshold` DOUBLE,\n  `evaluation_periods` INT NOT NULL,\n  `missing_data` VARCHAR(2147483647) NOT NULL,\n  `severity` VARCHAR(2147483647) NOT NULL,\n  `notify` ARRAY<VARCHAR(2147483647) NOT NULL> NOT NULL\n)\nDISTRIBUTED BY HASH(`key_rule_id`, `key_device_id`) INTO 6 BUCKETS\nWITH (\n  'changelog.mode' = 'append',\n  'connector' = 'confluent',\n  'kafka.cleanup-policy' = 'delete',\n  'kafka.compaction.time' = '0 ms',\n  'kafka.max-message-size' = '1048588 bytes',\n  'kafka.message-timestamp-type' = 'create-time',\n  'kafka.retention.size' = '0 bytes',\n  'kafka.retention.time' = '30 d',\n  'key.fields-prefix' = 'key_',\n  'key.format' = 'avro-registry',\n  'scan.bounded.mode' = 'unbounded',\n  'scan.startup.mode' = 'earliest-offset',\n  'value.format' = 'avro-registry'\n)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-inspect-rejections-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.187687123S",
+        "end_time": "2026-12-12T09:47:37.724422123Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T09:47:37.706380609Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "SHOW CREATE TABLE",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "SHOW_CREATE_TABLE",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T09:47:37.692585Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-rejections-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "CREATE TABLE `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.evaluation-rejections` (\n  `rule_id` VARCHAR(2147483647) NOT NULL,\n  `device_id` VARCHAR(2147483647),\n  `metric_name` VARCHAR(2147483647) NOT NULL,\n  `evaluation_start` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_end` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `reason_code` VARCHAR(2147483647) NOT NULL,\n  `record_count` BIGINT NOT NULL,\n  `recorded_at` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL\n)\nDISTRIBUTED BY HASH(`metric_name`, `device_id`) INTO 6 BUCKETS\nWITH (\n  'changelog.mode' = 'append',\n  'connector' = 'confluent',\n  'kafka.cleanup-policy' = 'delete',\n  'kafka.compaction.time' = '0 ms',\n  'kafka.max-message-size' = '1048588 bytes',\n  'kafka.message-timestamp-type' = 'create-time',\n  'kafka.retention.size' = '0 bytes',\n  'kafka.retention.time' = '30 d',\n  'key.format' = 'avro-registry',\n  'scan.bounded.mode' = 'unbounded',\n  'scan.startup.mode' = 'earliest-offset',\n  'value.fields-include' = 'all',\n  'value.format' = 'avro-registry'\n)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-explain-scalar-v1",
+      "status": {
+        "detail": "",
+        "duration": "PT0.072774965S",
+        "end_time": "2026-12-12T09:47:40.467007965Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T09:47:40.44974861Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T09:47:40.436919Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-scalar-v1/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [7]\n  +- StreamCalc [6]\n    +- StreamGlobalWindowAggregate [5]\n      +- StreamExchange [4]\n        +- StreamLocalWindowAggregate [3]\n          +- StreamCalc [2]\n            +- StreamTableSourceScan [1]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`telemetry.validated`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: raw\nValue format: avro-registry\nValue registry schemas: (:.:telemetry.validated/100005)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[7] StreamSink\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "kafka_publications": 0
+}

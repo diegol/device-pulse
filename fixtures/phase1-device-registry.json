@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "devices": [
+    {
+      "tenant_id": "t-phase1",
+      "device_id": "dev-00000",
+      "site_id": "s-0",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "t-phase1",
+      "device_id": "dev-00001",
+      "site_id": "s-0",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "t-phase1",
+      "device_id": "dev-00002",
+      "site_id": "s-0",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    }
+  ]
+}

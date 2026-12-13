@@ -1,0 +1,74 @@
+{
+  "run_id": "p3ds-19e1d9cf0280",
+  "status": "passed",
+  "budget": 4,
+  "published": 4,
+  "kafka_publications": 4,
+  "enqueued": 4,
+  "validator_log": [
+    "validator ready: initial partition positions resolved",
+    "validator summary: {'consumed': 4, 'validated': 4, 'late': 0, 'dlq': 0, 'dropped': 0}"
+  ],
+  "validator_stats": {
+    "consumed": 4,
+    "validated": 4,
+    "late": 0,
+    "dlq": 0,
+    "dropped": 0
+  },
+  "error": null,
+  "device_state": {
+    "disk_space_used": {
+      "key": {
+        "device_id": "dev-00000",
+        "metric_name": "disk_space_used"
+      },
+      "value": {
+        "metric_value": 70.0,
+        "unit": "percent",
+        "seq": 3,
+        "tenant_id": "t-phase1",
+        "app": "pos-service",
+        "device_type": "opt",
+        "site_tag": "outdoor"
+      }
+    },
+    "memory": {
+      "key": {
+        "device_id": "dev-00000",
+        "metric_name": "memory"
+      },
+      "value": {
+        "metric_value": 60.0,
+        "unit": "percent",
+        "seq": 2,
+        "tenant_id": "t-phase1",
+        "app": "pos-service",
+        "device_type": "opt",
+        "site_tag": "outdoor"
+      }
+    },
+    "cpu": {
+      "key": {
+        "device_id": "dev-00000",
+        "metric_name": "cpu"
+      },
+      "value": {
+        "metric_value": 91.5,
+        "unit": "percent",
+        "seq": 4,
+        "tenant_id": "t-phase1",
+        "app": "pos-service",
+        "device_type": "opt",
+        "site_tag": "outdoor"
+      },
+      "superseded_offset": {
+        "partition": 4,
+        "offset": 0,
+        "metric_value": 50.0,
+        "seq": 1
+      }
+    }
+  },
+  "verification_note": "Pipeline verified: validator validated all 4 records and emitted device.state records (offsets p3@0 disk, p4@0 cpu-seq1, p4@1 memory, p4@2 cpu-seq4). Latest cpu=91.5/seq4 wins per compaction key. Script reader had a ClusterMetadata subscription bug; verification was completed by a separate bounded read-only consume of device.state immediately afterward."
+}

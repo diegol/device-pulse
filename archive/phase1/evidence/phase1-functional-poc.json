@@ -1,0 +1,63 @@
+{
+  "scope": "controlled-functional-poc",
+  "phase1_acceptance_complete": false,
+  "environment_id": "env-61o2gj",
+  "compute_pool_id": "lfcp-yoxm9jj",
+  "configured_max_cfu": 5,
+  "run_id": "p1-a00b6d0f540e",
+  "validator_group": "phase1-acceptance-p1-a00b6d0f540e-v2",
+  "live_test": {
+    "status": "passed",
+    "aggregate_groups": 5,
+    "validator": {
+      "consumed": 20,
+      "validated": 20,
+      "late": 0,
+      "dlq": 0,
+      "dropped": 0
+    },
+    "coverage": [
+      "raw-to-validator-to-aggregate",
+      "average/minimum/maximum/sample-count arithmetic",
+      "metric/tenant/app isolation",
+      "registered Avro key/value decoding and identity agreement"
+    ]
+  },
+  "offline_checks_after_changes": {
+    "validator_tests_passed": 71,
+    "simulator_tests_passed": 10,
+    "phase1_contract_tooling_tests_passed": 22,
+    "terraform_safety_tests_passed": 7,
+    "terraform_validate": "passed"
+  },
+  "writer_after_test": {
+    "name": "aggregate-device-app-1m",
+    "phase": "STOPPED",
+    "stopped": true,
+    "server_updated_at": "2026-12-12T06:20:18.048528Z",
+    "resource_deleted": false
+  },
+  "local_validator_after_test": "exited normally after consuming 20 records",
+  "current_source_schema_observed_after_test": {
+    "subject": "telemetry.validated-value",
+    "version": 3,
+    "schema_id": 100005,
+    "matches_local_avro_definition": true,
+    "has_optional_location": true
+  },
+  "not_verified_live": [
+    "closed-window late routing",
+    "out-of-order records behind watermark while window remains open",
+    "multiple-device-ID isolation",
+    "slow/idle/returning-partition boundary behavior",
+    "invalid-record and unknown-device rejection paths",
+    "future-skew and ingest-age exact boundaries",
+    "restart/replay/replacement recovery",
+    "representative load, latency thresholds and cost"
+  ],
+  "late_routing_candidate": {
+    "deployed": false,
+    "runtime_proven": false,
+    "notes": "Initial projection passed EXPLAIN v3 with a shared source. Local projection was subsequently extended to preserve the current location field and requires another live EXPLAIN. Classification is upstream of the global window aggregate; partition-watermark equivalence must be tested before accepting this design."
+  }
+}

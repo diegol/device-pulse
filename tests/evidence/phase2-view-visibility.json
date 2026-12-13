@@ -1,0 +1,53 @@
+{
+  "name": "phase2-inspect-input-view-v1",
+  "status": {
+    "detail": "",
+    "duration": "PT0.307644475S",
+    "end_time": "2026-12-12T10:28:04.026991475Z",
+    "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+    "network_kind": "PUBLIC",
+    "phase": "COMPLETED",
+    "scaling_status": {
+      "last_updated": "2026-12-12T10:28:04.012424145Z",
+      "scaling_state": "OK"
+    },
+    "traits": {
+      "connection_refs": [],
+      "is_append_only": true,
+      "is_bounded": true,
+      "schema": {
+        "columns": [
+          {
+            "name": "SHOW CREATE VIEW",
+            "type": {
+              "length": 2147483647,
+              "nullable": false,
+              "type": "VARCHAR"
+            }
+          }
+        ]
+      },
+      "sql_kind": "SHOW_CREATE_VIEW",
+      "upsert_columns": null
+    },
+    "warnings": []
+  },
+  "results": {
+    "api_version": "sql/v1",
+    "kind": "StatementResult",
+    "metadata": {
+      "created_at": "2026-12-12T10:28:03.998124Z",
+      "next": "",
+      "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-input-view-v1/results"
+    },
+    "results": {
+      "data": [
+        {
+          "row": [
+            "CREATE VIEW `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`phase2_input_windows` (\n  `event_time`,\n  `evaluation_start`,\n  `evaluation_end`,\n  `metric_name`,\n  `device_id`,\n  `rule_id`,\n  `device_type`,\n  `site_tag`,\n  `observed_value`,\n  `sample_count`,\n  `input_valid`,\n  `variant_count`,\n  `record_count`\n)\nAS WITH `candidates` AS (SELECT `metrics.aggregated.scalar`.`window_end` AS `event_time`, `metrics.aggregated.scalar`.`window_start` AS `evaluation_start`, `metrics.aggregated.scalar`.`window_end` AS `evaluation_end`, `metrics.aggregated.scalar`.`metric_name`, `metrics.aggregated.scalar`.`key_device_id` AS `device_id`, `metrics.aggregated.scalar`.`key_device_type` AS `device_type`, `metrics.aggregated.scalar`.`key_site_tag` AS `site_tag`, `metrics.aggregated.scalar`.`value` AS `observed_value`, `metrics.aggregated.scalar`.`sample_count`, CASE WHEN `metrics.aggregated.scalar`.`metric_name` = 't-1-cpu-avg-1-min' THEN 't-1-cpu-avg-greater-90-1-min' WHEN `metrics.aggregated.scalar`.`metric_name` = 't-1-memory-avg-1-min' THEN 't-1-memory-avg-greater-85-1-min' ELSE 't-1-disk_space_used-avg-greater-95-1-min' END AS `rule_id`, CASE WHEN COALESCE(`metrics.aggregated.scalar`.`key_metric_name` = `metrics.aggregated.scalar`.`metric_name` AND `metrics.aggregated.scalar`.`key_period_seconds` = 60 AND `metrics.aggregated.scalar`.`period_seconds` = 60 AND `metrics.aggregated.scalar`.`key_tenant_id` = 't-1' AND `metrics.aggregated.scalar`.`key_app` = 'pos-service' AND CHAR_LENGTH(TRIM(BOTH ' ' FROM `metrics.aggregated.scalar`.`key_device_id`)) > 0 AND POSITION('|' IN `metrics.aggregated.scalar`.`key_device_id`) = 0 AND CHAR_LENGTH(TRIM(BOTH ' ' FROM `metrics.aggregated.scalar`.`key_device_type`)) > 0 AND CHAR_LENGTH(TRIM(BOTH ' ' FROM `metrics.aggregated.scalar`.`key_site_tag`)) > 0 AND `metrics.aggregated.scalar`.`unit` = 'percent' AND `metrics.aggregated.scalar`.`statistic` = 'avg' AND `metrics.aggregated.scalar`.`value` BETWEEN ASYMMETRIC 0.0 AND 100.0 AND `metrics.aggregated.scalar`.`metric_name` = CONCAT('t-1-', `metrics.aggregated.scalar`.`source_metric_name`, '-avg-1-min') AND `metrics.aggregated.scalar`.`source_metric_name` IN ('cpu', 'memory', 'disk_space_used') AND `metrics.aggregated.scalar`.`window_end` = `metrics.aggregated.scalar`.`window_start` + INTERVAL '1' MINUTE AND `metrics.aggregated.scalar`.`window_start` = FLOOR(`metrics.aggregated.scalar`.`window_start` TO MINUTE) AND CARDINALITY(`metrics.aggregated.scalar`.`dimensions`) = 5 AND `metrics.aggregated.scalar`.`dimensions`['tenant_id'] = `metrics.aggregated.scalar`.`key_tenant_id` AND `metrics.aggregated.scalar`.`dimensions`['device_id'] = `metrics.aggregated.scalar`.`key_device_id` AND `metrics.aggregated.scalar`.`dimensions`['device_type'] = `metrics.aggregated.scalar`.`key_device_type` AND `metrics.aggregated.scalar`.`dimensions`['site_tag'] = `metrics.aggregated.scalar`.`key_site_tag` AND `metrics.aggregated.scalar`.`dimensions`['app'] = `metrics.aggregated.scalar`.`key_app`, FALSE) THEN 1 ELSE 0 END AS `input_valid`\nFROM `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar` AS `metrics.aggregated.scalar`\nWHERE `metrics.aggregated.scalar`.`metric_name` IN ('t-1-cpu-avg-1-min', 't-1-memory-avg-1-min', 't-1-disk_space_used-avg-1-min') AND `metrics.aggregated.scalar`.`value` IS NOT NULL AND `metrics.aggregated.scalar`.`sample_count` > 0) SELECT `EXPR$0`.`window_time` AS `event_time`, `EXPR$0`.`evaluation_start`, `EXPR$0`.`evaluation_end`, `EXPR$0`.`metric_name`, `EXPR$0`.`device_id`, `EXPR$0`.`rule_id`, MIN(`EXPR$0`.`device_type`) AS `device_type`, MIN(`EXPR$0`.`site_tag`) AS `site_tag`, MIN(`EXPR$0`.`observed_value`) AS `observed_value`, MIN(`EXPR$0`.`sample_count`) AS `sample_count`, MIN(`EXPR$0`.`input_valid`) AS `input_valid`, COUNT(DISTINCT JSON_OBJECT(KEY 'value' VALUE CAST(`EXPR$0`.`observed_value` AS STRING), KEY 'sample_count' VALUE `EXPR$0`.`sample_count`, KEY 'device_type' VALUE `EXPR$0`.`device_type`, KEY 'site_tag' VALUE `EXPR$0`.`site_tag` NULL ON NULL)) AS `variant_count`, COUNT(*) AS `record_count`\nFROM TABLE(TUMBLE((SELECT `candidates`.`event_time`, `candidates`.`evaluation_start`, `candidates`.`evaluation_end`, `candidates`.`metric_name`, `candidates`.`device_id`, `candidates`.`device_type`, `candidates`.`site_tag`, `candidates`.`observed_value`, `candidates`.`sample_count`, `candidates`.`rule_id`, `candidates`.`input_valid`\nFROM `candidates` AS `candidates`), DESCRIPTOR(`event_time`), INTERVAL '1' SECOND)) AS `EXPR$0`\nGROUP BY `EXPR$0`.`window_start`, `EXPR$0`.`window_end`, `EXPR$0`.`window_time`, `EXPR$0`.`evaluation_start`, `EXPR$0`.`evaluation_end`, `EXPR$0`.`metric_name`, `EXPR$0`.`device_id`, `EXPR$0`.`rule_id`\n"
+          ]
+        }
+      ]
+    }
+  }
+}

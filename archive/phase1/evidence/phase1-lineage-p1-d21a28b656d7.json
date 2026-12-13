@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "purpose": "Approved bounded rerun with recognizable validator consumer-group naming",
+  "run": "p1-d21a28b656d7",
+  "validator_group_id": "telemetry-ingest-validator-lineage-p1-d21a28b656d7",
+  "raw_records": 20,
+  "remaining_publication_budget": 0,
+  "validator_summary": {"consumed": 20, "validated": 20, "late": 0, "dlq": 0, "dropped": 0},
+  "aggregate_groups_verified": 5,
+  "coverage": ["raw-to-aggregate", "arithmetic", "metric/tenant/app isolation", "Avro key/value"],
+  "not_covered": ["closed-window late routing", "recovery/replay acceptance", "load/cost", "multi-device isolation"],
+  "deployment": {
+    "method": "Reviewed base-only targeted Terraform pause/resume; stopped flag changed in place",
+    "resume": {"add": 0, "change": 1, "destroy": 0},
+    "stop": {"add": 0, "change": 1, "destroy": 0},
+    "base_writer_final_phase": "STOPPED",
+    "base_writer_updated_at": "2026-12-12T09:05:03.412796Z",
+    "late_proof_final_phase": "STOPPED",
+    "late_proof_updated_at": "2026-12-12T06:50:17.907024Z",
+    "corrected_late_sql_deployed": false,
+    "existing_groups_or_offsets_reset": false,
+    "topics_schemas_or_state_deleted": false
+  },
+  "validator_final_state": "Exited normally after max-events 20",
+  "offline_verification": {"python_tests": 116, "terraform_mock_tests": 8},
+  "lineage_ui_verified": false
+}

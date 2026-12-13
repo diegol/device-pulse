@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: runbook-simulator
+Version: 0.1.0
+Summary: Bounded PostgreSQL mutation driver for runbook CDC testing
+Requires-Python: >=3.10
+Requires-Dist: psycopg[binary]<4,>=3.1
+Requires-Dist: pyyaml<7,>=6

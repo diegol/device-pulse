@@ -1,0 +1,355 @@
+{
+  "run_id": "p2raw-09b8cf5cf2f3",
+  "status": "passed",
+  "enqueued": 45,
+  "published": 45,
+  "budget": 45,
+  "readiness_history": [
+    {
+      "elapsed_seconds": 4.27,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    },
+    {
+      "elapsed_seconds": 9.35,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    }
+  ],
+  "decoded_output": [
+    {
+      "topic": "metrics.aggregated.scalar",
+      "key": {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2raw-09b8cf5cf2f3-case",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      "value": {
+        "window_start": 1797077280000,
+        "window_end": 1797077340000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "value": 91.0,
+        "sample_count": 3
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "key": {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2raw-09b8cf5cf2f3-case",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      "value": {
+        "window_start": 1797077280000,
+        "window_end": 1797077340000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "value": 96.0,
+        "sample_count": 3
+      }
+    },
+    {
+      "topic": "metrics.aggregated.scalar",
+      "key": {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2raw-09b8cf5cf2f3-case",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      "value": {
+        "window_start": 1797077280000,
+        "window_end": 1797077340000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "value": 86.0,
+        "sample_count": 3
+      }
+    },
+    {
+      "topic": "alerts.state",
+      "key": {
+        "rule_id": "t-1-memory-avg-greater-85-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "rule_id": "t-1-memory-avg-greater-85-1-min",
+        "description": "Memory 60-second average above 85 percent; clears at or below 85.",
+        "state": "ALARM",
+        "updated_at": 1797077483198,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 86.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 85.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning"
+      }
+    },
+    {
+      "topic": "alerts.state",
+      "key": {
+        "rule_id": "t-1-cpu-avg-greater-90-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "rule_id": "t-1-cpu-avg-greater-90-1-min",
+        "description": "CPU 60-second average above 90 percent; clears at or below 90.",
+        "state": "ALARM",
+        "updated_at": 1797077483198,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 91.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 90.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning"
+      }
+    },
+    {
+      "topic": "alerts.state",
+      "key": {
+        "rule_id": "t-1-disk_space_used-avg-greater-95-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "rule_id": "t-1-disk_space_used-avg-greater-95-1-min",
+        "description": "Disk space used 60-second average above 95 percent; clears at or below 95.",
+        "state": "ALARM",
+        "updated_at": 1797077483198,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 96.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 95.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning"
+      }
+    },
+    {
+      "topic": "alerts.events",
+      "key": {
+        "rule_id": "t-1-memory-avg-greater-85-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "event_id": "alert-transition-v2|t-1-memory-avg-greater-85-1-min|p2raw-09b8cf5cf2f3-case|2026-12-12 12:08:00.000|2026-12-12 12:09:00.000|INSUFFICIENT_DATA|ALARM",
+        "rule_id": "t-1-memory-avg-greater-85-1-min",
+        "description": "Memory 60-second average above 85 percent; clears at or below 85.",
+        "from_state": "INSUFFICIENT_DATA",
+        "to_state": "ALARM",
+        "reason_code": "THRESHOLD_BREACHED",
+        "evaluated_at": 1797077486610,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 86.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 85.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning",
+        "notify": []
+      }
+    },
+    {
+      "topic": "alerts.events",
+      "key": {
+        "rule_id": "t-1-cpu-avg-greater-90-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "event_id": "alert-transition-v2|t-1-cpu-avg-greater-90-1-min|p2raw-09b8cf5cf2f3-case|2026-12-12 12:08:00.000|2026-12-12 12:09:00.000|INSUFFICIENT_DATA|ALARM",
+        "rule_id": "t-1-cpu-avg-greater-90-1-min",
+        "description": "CPU 60-second average above 90 percent; clears at or below 90.",
+        "from_state": "INSUFFICIENT_DATA",
+        "to_state": "ALARM",
+        "reason_code": "THRESHOLD_BREACHED",
+        "evaluated_at": 1797077486610,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 91.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 90.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning",
+        "notify": []
+      }
+    },
+    {
+      "topic": "alerts.events",
+      "key": {
+        "rule_id": "t-1-disk_space_used-avg-greater-95-1-min",
+        "device_id": "p2raw-09b8cf5cf2f3-case"
+      },
+      "value": {
+        "event_id": "alert-transition-v2|t-1-disk_space_used-avg-greater-95-1-min|p2raw-09b8cf5cf2f3-case|2026-12-12 12:08:00.000|2026-12-12 12:09:00.000|INSUFFICIENT_DATA|ALARM",
+        "rule_id": "t-1-disk_space_used-avg-greater-95-1-min",
+        "description": "Disk space used 60-second average above 95 percent; clears at or below 95.",
+        "from_state": "INSUFFICIENT_DATA",
+        "to_state": "ALARM",
+        "reason_code": "THRESHOLD_BREACHED",
+        "evaluated_at": 1797077486610,
+        "evaluation_start": 1797077280000,
+        "evaluation_end": 1797077340000,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-09b8cf5cf2f3-case"
+        },
+        "statistic": "avg",
+        "observed_value": 96.0,
+        "sample_count": 3,
+        "comparison": ">",
+        "threshold": 95.0,
+        "clear_threshold": null,
+        "evaluation_periods": 1,
+        "missing_data": "ignore",
+        "severity": "warning",
+        "notify": []
+      }
+    }
+  ],
+  "duplicates": [],
+  "unexpected": [],
+  "not_covered": [
+    "late-after-watermark",
+    "managed restart",
+    "cold replay",
+    "load/cost"
+  ],
+  "outputs_complete": true,
+  "validator_log": [
+    "validator ready: initial partition positions resolved",
+    "validator summary: {'consumed': 45, 'validated': 45, 'late': 0, 'dlq': 0, 'dropped': 0}"
+  ],
+  "validator_stats": {
+    "consumed": 45,
+    "validated": 45,
+    "late": 0,
+    "dlq": 0,
+    "dropped": 0
+  },
+  "actual_counts": {
+    "metrics.aggregated.scalar": 3,
+    "alerts.state": 3,
+    "alerts.events": 3,
+    "alerts.evaluation-rejections": 0
+  }
+}

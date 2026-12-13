@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "DeviceConnectivityEventKey",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "device_id", "type": "string"}
+  ]
+}

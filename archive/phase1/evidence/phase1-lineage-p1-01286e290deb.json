@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "purpose": "User-approved bounded 20-record run to generate fresh stream-lineage activity",
+  "run": "p1-01286e290deb",
+  "raw_records": 20,
+  "validator_summary": {"consumed": 20, "validated": 20, "late": 0, "dlq": 0, "dropped": 0},
+  "aggregate_groups_verified": 5,
+  "coverage": ["raw-to-aggregate", "arithmetic", "metric/tenant/app isolation", "Avro key/value"],
+  "not_covered": ["closed-window late routing", "recovery/replay acceptance", "load/cost", "device isolation across multiple IDs"],
+  "deployment": {
+    "base_writer": "aggregate-device-app-1m",
+    "method": "Reviewed base-writer-only targeted Terraform pause/resume; only stopped changed in place",
+    "resume_plan": {"add": 0, "change": 1, "destroy": 0},
+    "stop_plan": {"add": 0, "change": 1, "destroy": 0},
+    "base_writer_final_phase": "STOPPED",
+    "base_writer_server_updated_at": "2026-12-12T08:38:30.601206Z",
+    "late_proof_writer_final_phase": "STOPPED",
+    "late_proof_writer_server_updated_at": "2026-12-12T06:50:17.907024Z",
+    "corrected_late_sql_deployed": false,
+    "topics_schemas_or_state_deleted": false
+  },
+  "validator_final_state": "Exited normally after max-events 20",
+  "offline_tests": {"python": 114, "terraform_mock": 8},
+  "lineage_note": "Actual traffic was verified; Cloud Console rendering was not independently inspected. Select a recent time range in the full-lineage view and refresh."
+}

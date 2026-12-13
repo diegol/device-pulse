@@ -1,0 +1,124 @@
+{
+  "scope": "Read-only diagnostics on the 80 previously published test records; local SQL correction, no writer deployment",
+  "new_raw_publications": 0,
+  "kafka_sink_writes": 0,
+  "table_or_schema_changes": 0,
+  "remaining_publication_budget": 0,
+  "input_snapshot": {
+    "topic": "telemetry.validated",
+    "start_offsets_inclusive": [471, 202, 282, 359, 220, 275, 389, 436, 286, 338, 296, 71],
+    "end_offsets_exclusive": [489, 208, 288, 365, 226, 281, 395, 442, 291, 343, 301, 76],
+    "records": 80,
+    "read_uncommitted_test_records": 80,
+    "read_committed_test_records": 80,
+    "query_options": "Per-query OPTIONS hints using specific start and bounded end offsets; persisted latest-offset setting unchanged"
+  },
+  "replay": {
+    "query": "phase1-inspect-retained-v1",
+    "phase": "COMPLETED",
+    "rows_received": 80,
+    "non_null_watermarks": 5,
+    "observed_metric_name": "memory",
+    "probe_labels_preserved": true,
+    "limitation": "The LIMIT plan evaluates the watermark after a global exchange; it does not establish equivalence with the candidate's source-side operator."
+  },
+  "source_side_classification": {
+    "query": "phase1-inspect-classification-v1",
+    "phase": "STOPPED",
+    "rows_received": 80,
+    "unknown_watermark": 75,
+    "open_window": 4,
+    "closed_window": 1,
+    "closed_example": {
+      "event_id": "p1late-dc0a1773c3-barrier-one-30",
+      "ts_device": "2026-12-12 06:45:00.001",
+      "observed_watermark": "2026-12-12 06:48:00.001"
+    },
+    "limitation": "Replay timing and watermark initialization differ from the original live statement. These observations do not reconstruct its watermark history."
+  },
+  "late_filter": {
+    "query": "phase1-inspect-late-filter-v1",
+    "phase": "COMPLETED",
+    "rows_received": 1,
+    "event_id": "p1late-dc0a1773c3-barrier-one-30",
+    "ts_device": "2026-12-12 06:45:00.001",
+    "observed_watermark": "2026-12-12 06:47:05.329"
+  },
+  "late_table": {
+    "inspection": "phase1-inspect-late-table-v1",
+    "phase": "COMPLETED",
+    "partitions": 6,
+    "key_type": "VARBINARY",
+    "value_type": "VARBINARY",
+    "key_format": "raw",
+    "value_format": "raw",
+    "changelog_mode": "append"
+  },
+  "dynamic_envelope_replay": {
+    "query": "phase1-inspect-late-envelope-v1",
+    "phase": "COMPLETED",
+    "rows_received": 0,
+    "interpretation": "Inconclusive for the original zero-output failure; query shape and timing affect watermark observations. No optimizer-bug claim is established."
+  },
+  "confirmed_bug": {
+    "query": "phase1-inspect-envelope-shape-v1",
+    "phase": "STOPPED",
+    "scope": "Serialization only with a captured watermark substituted for CURRENT_WATERMARK",
+    "event_id": "p1late-dc0a1773c3-barrier-one-30",
+    "original_ts_device_expected": 1797057900001,
+    "old_ts_device_observed": 1761570272,
+    "expected_lateness_ms": 120002,
+    "old_lateness_ms_observed": 120000,
+    "old_ingest_epoch_observed": 1766728272,
+    "cause": "TIMESTAMPDIFF(MILLISECOND, ...) overflows for epoch conversion and loses millisecond precision in this runtime.",
+    "rest_binary_representation": "VARBINARY result cells are x'hex' strings, decoded with bytes.fromhex; not Base64."
+  },
+  "conversion_probe": {
+    "query": "phase1-inspect-epoch-v1",
+    "phase": "COMPLETED",
+    "new_expression": "EXTRACT(EPOCH FROM ts) * CAST(1000 AS BIGINT) + MOD(EXTRACT(MILLISECOND FROM ts), 1000)",
+    "samples": [
+      {"input_ms": 0, "old_ms": 0, "new_ms": 0},
+      {"input_ms": 1797057900001, "old_ms": 1761570272, "new_ms": 1797057900001},
+      {"input_ms": 1797058080001, "old_ms": 1761750272, "new_ms": 1797058080001},
+      {"input_ms": 1797058025999, "old_ms": 1761695272, "new_ms": 1797058025999}
+    ]
+  },
+  "corrected_envelope": {
+    "query": "phase1-inspect-envelope-shape-v2",
+    "phase": "COMPLETED",
+    "scope": "Serialization only with captured watermark 1797058080001; not live late-routing acceptance",
+    "rows_received": 1,
+    "decoded_key": "p1late-dc0a1773c3-10",
+    "full_original_event_equality": true,
+    "compared_with": {"topic": "telemetry.validated", "partition": 6, "offset": 391},
+    "original_event_ts_device": 1797057900001,
+    "lateness_ms": 120002,
+    "meta_ts_ingest": 1797063251652,
+    "location": {"lat": 40.185, "lon": -70.31},
+    "full_candidate_explain": "phase1-explain-corrected-candidate-v1",
+    "full_candidate_explain_phase": "COMPLETED",
+    "deployed_to_writer": false
+  },
+  "offline_verification": {
+    "validator_tests": 71,
+    "simulator_tests": 10,
+    "phase1_tests": 30,
+    "terraform_mock_tests": 8,
+    "regression": "Epoch/millisecond SQL guard failed before correction and passes after correction"
+  },
+  "safety": {
+    "base_writer": "STOPPED",
+    "proof_writer": "STOPPED",
+    "all_diagnostic_queries": "COMPLETED or STOPPED",
+    "topics_schemas_and_statement_state_deleted": false,
+    "production_source_startup_setting_modified": false
+  },
+  "still_unproven": [
+    "Root cause of the original shared-source two-sink statement producing no observed output",
+    "Runtime source-side versus global-window watermark equivalence under partition skew",
+    "Live closed-window late routing with the corrected envelope",
+    "Idle-return behavior, recovery/replay, representative load and cost"
+  ],
+  "next_step": "Use explicit live watermark/closed-window readiness in the next approved proof. Deploy a reviewed corrected statement without deleting the retained stopped proof state; do not bypass prevent_destroy. Additional publications require a new approved budget."
+}

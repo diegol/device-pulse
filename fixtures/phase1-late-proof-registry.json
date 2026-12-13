@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "run_id": "p1late-dc0a1773c3",
+  "partitions": 12,
+  "devices": [
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-7",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-3",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-12",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-14",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-5",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-1",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-10",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-2",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-11",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-8",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-4",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "phase1-late-proof",
+      "device_id": "p1late-dc0a1773c3-0",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    }
+  ]
+}

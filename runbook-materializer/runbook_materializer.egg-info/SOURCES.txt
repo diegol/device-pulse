@@ -1,0 +1,12 @@
+pyproject.toml
+runbook_materializer/__init__.py
+runbook_materializer/cli.py
+runbook_materializer/materialize.py
+runbook_materializer/stream.py
+runbook_materializer.egg-info/PKG-INFO
+runbook_materializer.egg-info/SOURCES.txt
+runbook_materializer.egg-info/dependency_links.txt
+runbook_materializer.egg-info/entry_points.txt
+runbook_materializer.egg-info/requires.txt
+runbook_materializer.egg-info/top_level.txt
+tests/test_materialize.py

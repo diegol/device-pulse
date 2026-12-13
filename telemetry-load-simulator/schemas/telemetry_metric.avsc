@@ -1,0 +1,36 @@
+{
+  "type": "record",
+  "name": "TelemetryMetric",
+  "namespace": "ics.telemetry",
+  "doc": "Canonical device telemetry record — one Kafka record per metric sample (ADR-0001, flat single-metric revision).",
+  "fields": [
+    {"name": "event_id", "type": "string", "doc": "UUID; dedupe key, preserved across retries"},
+    {"name": "device_id", "type": "string", "doc": "Partition key"},
+    {"name": "tenant_id", "type": "string"},
+    {"name": "site_id", "type": "string"},
+    {"name": "site_tag", "type": "string"},
+    {"name": "device_type", "type": "string"},
+    {"name": "ts_device", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "Event time (device clock), epoch ms"},
+    {"name": "seq", "type": "long", "doc": "Per-device sequence across all metrics — gap detection"},
+    {"name": "labels", "type": {"type": "map", "values": "string"}, "default": {}},
+    {"name": "conn", "type": ["null", {
+      "type": "record",
+      "name": "ConnInfo",
+      "fields": [
+        {"name": "transport", "type": "string"},
+        {"name": "gateway", "type": ["null", "string"], "default": null}
+      ]
+    }], "default": null},
+    {"name": "location", "type": ["null", {
+      "type": "record",
+      "name": "GeoPoint",
+      "fields": [
+        {"name": "lat", "type": "double", "doc": "decimal degrees, WGS84"},
+        {"name": "lon", "type": "double", "doc": "decimal degrees, WGS84"}
+      ]
+    }], "default": null, "doc": "Device position pinned by the producer; flows unchanged to validated"},
+    {"name": "metric_name", "type": "string"},
+    {"name": "metric_value", "type": "double"},
+    {"name": "unit", "type": "string"}
+  ]
+}

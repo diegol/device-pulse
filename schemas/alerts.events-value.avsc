@@ -1,0 +1,28 @@
+{
+  "type": "record", "name": "AlertTransitionEvent", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "event_id", "type": "string"},
+    {"name": "rule_id", "type": "string"},
+    {"name": "tenant_id", "type": "string", "default": ""},
+    {"name": "description", "type": "string"},
+    {"name": "from_state", "type": "string"},
+    {"name": "to_state", "type": "string"},
+    {"name": "reason_code", "type": "string"},
+    {"name": "evaluated_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "evaluation_start", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "evaluation_end", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "metric_name", "type": "string"},
+    {"name": "period_seconds", "type": "int"},
+    {"name": "dimensions", "type": {"type": "map", "values": "string"}},
+    {"name": "statistic", "type": "string"},
+    {"name": "observed_value", "type": ["null", "double"], "default": null},
+    {"name": "sample_count", "type": ["null", "long"], "default": null},
+    {"name": "comparison", "type": "string"},
+    {"name": "threshold", "type": "double"},
+    {"name": "clear_threshold", "type": ["null", "double"], "default": null},
+    {"name": "evaluation_periods", "type": "int"},
+    {"name": "missing_data", "type": "string"},
+    {"name": "severity", "type": "string"},
+    {"name": "notify", "type": {"type": "array", "items": "string"}}
+  ]
+}

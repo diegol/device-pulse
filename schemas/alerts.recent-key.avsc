@@ -1,0 +1,6 @@
+{
+  "type": "record", "name": "RecentEventsKey", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "device_id", "type": "string"}
+  ]
+}

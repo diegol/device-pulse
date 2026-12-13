@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "RunbookKey",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "runbook_id", "type": "string"}
+  ]
+}

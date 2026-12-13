@@ -1,0 +1,7 @@
+{
+  "type": "record", "name": "RejectedAlertKey", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "metric_name", "type": "string"},
+    {"name": "device_id", "type": ["null", "string"], "default": null}
+  ]
+}

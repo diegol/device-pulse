@@ -1,0 +1,32 @@
+{
+  "phase": 7,
+  "capability": "state-serving-lightning-tables",
+  "date": "2026-12-12",
+  "environment": "env-61o2gj",
+  "cluster": "lkc-w7p5yxm",
+  "cloud": "aws",
+  "region": "us-east-1",
+  "provisioned_via": "confluent rtce rtce-topic create (CLI; not Terraform — org-level API, no TF variable path used)",
+  "rtce_topics": {
+    "runbooks": "ACTIVE",
+    "device.state": "ACTIVE",
+    "device.connectivity": "ACTIVE",
+    "alerts.state": "ACTIVE",
+    "alerts.recent": "ACTIVE"
+  },
+  "query_surface": "confluent lightning query --sql 'SELECT * FROM `<topic>` LIMIT n' --environment env-61o2gj --cluster lkc-w7p5yxm",
+  "verified_reads": {
+    "runbooks": "2 rows: disk-capacity + cpu-memory runbooks with typed recommended_actions/document_links arrays and JSON condition columns",
+    "device.state": "typed metric rows (device_id, metric_name, metric_value, unit, ts_device, tenant_id, app, site_tag)",
+    "device.connectivity": "per-device CONNECTED/SILENT state with last_contact/last_transition_at",
+    "alerts.state": "per rule+device alert state with nested dimensions object, observed_value, threshold, severity",
+    "alerts.recent": "per-device bounded events array (newest-first, projected fields, rank column)"
+  },
+  "notes": [
+    "Table names are the topic names; dots require backtick-quoting in SQL.",
+    "key_device_id (alerts.recent/alerts.state) and composite key columns surface alongside value fields.",
+    "alerts.events append log intentionally not served; history is materialized via alerts.recent per spec.",
+    "LT serving is latest-per-key current state; POC accepts eventual consistency vs the compacted topics."
+  ],
+  "status": "Yes (POC)"
+}

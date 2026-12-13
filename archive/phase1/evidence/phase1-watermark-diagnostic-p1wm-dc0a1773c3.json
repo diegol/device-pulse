@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "run": "p1wm-dc0a1773c3",
+  "query": "phase1-inspect-watermarks-v1",
+  "query_phase_after_manual_cleanup": "STOPPED",
+  "raw_records": 32,
+  "validator_summary": {"consumed": 32, "validated": 32, "late": 0, "dlq": 0, "dropped": 0},
+  "validated_records_recovered_read_only": 32,
+  "recovered_example": {
+    "event_id": "p1wm-dc0a1773c3-watermark-round-0-0",
+    "labels": {"app": "late-proof", "probe": "p1wm-dc0a1773c3"},
+    "metric_name": "memory",
+    "ts_device": "2026-12-12 07:52:07.707000+00:00",
+    "partition": 0
+  },
+  "current_table_definition_check": {
+    "statement": "phase1-inspect-source-v2",
+    "phase": "COMPLETED",
+    "watermark": "ts_device - INTERVAL '30' SECOND",
+    "startup_mode": "latest-offset",
+    "input_partitions": 12
+  },
+  "result_rows_preserved": null,
+  "watermark_values": null,
+  "failure": "The diagnostic's cleanup PUT omitted metadata.resource_version, returned HTTP 400, and interrupted the original evidence save. The query was subsequently stopped with a versioned PUT. Fetching results after STOPPED returned HTTP 409, so no runtime watermark conclusion can be drawn from this diagnostic.",
+  "local_fix": "Stop payload now includes the current optimistic resource version and required statement fields. Cleanup errors are recorded without suppressing the evidence write; a regression test covers the request body.",
+  "prior_late_proof_records": 48,
+  "combined_authorized_records_used": 80,
+  "combined_authorized_record_cap": 80,
+  "remaining_authorized_records": 0,
+  "phase1_acceptance_complete": false,
+  "requires": "Further diagnostic scope and any additional publications require renewed approval. Both Kafka writers remain stopped."
+}

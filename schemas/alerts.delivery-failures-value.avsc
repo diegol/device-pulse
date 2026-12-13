@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "DeliveryFailure",
+  "namespace": "com.invenco.telemetry",
+  "doc": "PagerDuty delivery failure-path record: one per alerts.events record with at least one undeliverable (event, target) pair after bounded retry.",
+  "fields": [
+    {"name": "event_id", "type": "string"},
+    {"name": "rule_id", "type": ["null", "string"], "default": null},
+    {"name": "device_id", "type": ["null", "string"], "default": null},
+    {"name": "to_state", "type": ["null", "string"], "default": null},
+    {"name": "failed_targets", "type": "string",
+     "doc": "JSON array of outcome objects: {event_id, target, action, result, attempts, error}"}
+  ]
+}

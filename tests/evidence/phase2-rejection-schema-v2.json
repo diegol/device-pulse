@@ -1,0 +1,53 @@
+{
+  "name": "phase2-inspect-rejections-v2",
+  "status": {
+    "detail": "",
+    "duration": "PT0.222357579S",
+    "end_time": "2026-12-12T10:05:51.486662579Z",
+    "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+    "network_kind": "PUBLIC",
+    "phase": "COMPLETED",
+    "scaling_status": {
+      "last_updated": "2026-12-12T10:05:51.468498831Z",
+      "scaling_state": "OK"
+    },
+    "traits": {
+      "connection_refs": [],
+      "is_append_only": true,
+      "is_bounded": true,
+      "schema": {
+        "columns": [
+          {
+            "name": "SHOW CREATE TABLE",
+            "type": {
+              "length": 2147483647,
+              "nullable": false,
+              "type": "VARCHAR"
+            }
+          }
+        ]
+      },
+      "sql_kind": "SHOW_CREATE_TABLE",
+      "upsert_columns": null
+    },
+    "warnings": []
+  },
+  "results": {
+    "api_version": "sql/v1",
+    "kind": "StatementResult",
+    "metadata": {
+      "created_at": "2026-12-12T10:05:51.453437Z",
+      "next": "",
+      "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-inspect-rejections-v2/results"
+    },
+    "results": {
+      "data": [
+        {
+          "row": [
+            "CREATE TABLE `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.evaluation-rejections` (\n  `metric_name` VARCHAR(2147483647) NOT NULL,\n  `device_id` VARCHAR(2147483647),\n  `rule_id` VARCHAR(2147483647) NOT NULL,\n  `evaluation_start` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `evaluation_end` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL,\n  `reason_code` VARCHAR(2147483647) NOT NULL,\n  `record_count` BIGINT NOT NULL,\n  `recorded_at` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL\n)\nDISTRIBUTED BY HASH(`metric_name`, `device_id`) INTO 6 BUCKETS\nWITH (\n  'changelog.mode' = 'append',\n  'connector' = 'confluent',\n  'kafka.cleanup-policy' = 'delete',\n  'kafka.compaction.time' = '0 ms',\n  'kafka.max-message-size' = '1048588 bytes',\n  'kafka.message-timestamp-type' = 'create-time',\n  'kafka.retention.size' = '0 bytes',\n  'kafka.retention.time' = '30 d',\n  'key.format' = 'avro-registry',\n  'scan.bounded.mode' = 'unbounded',\n  'scan.startup.mode' = 'earliest-offset',\n  'value.fields-include' = 'all',\n  'value.format' = 'avro-registry'\n)\n"
+          ]
+        }
+      ]
+    }
+  }
+}

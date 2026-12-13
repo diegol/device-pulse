@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "DeviceStateKey",
+  "namespace": "com.invenco.telemetry",
+  "doc": "Compaction key for device.state — one record per (device_id, metric_name).",
+  "fields": [
+    {"name": "device_id", "type": "string"},
+    {"name": "metric_name", "type": "string"}
+  ]
+}

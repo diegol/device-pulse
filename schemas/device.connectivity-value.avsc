@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "DeviceConnectivityState",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "state", "type": "string"},
+    {"name": "last_contact", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "last_transition_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "tenant_id", "type": ["null", "string"], "default": null}
+  ]
+}

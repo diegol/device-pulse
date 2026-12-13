@@ -1,0 +1,48 @@
+{
+  "run_id": "p5dg-live",
+  "status": "passed",
+  "date": "2026-12-12",
+  "note": "Advisory diagnosis pipeline proven end-to-end with a STUB model (model_version=stub-local); real inference requires ANTHROPIC_API_KEY and was not exercised.",
+  "trigger": {
+    "event_id": "alert-transition-v2|t-1-disk_space_used-avg-greater-95-1-min|p2raw-09b8cf5cf2f3-case|2026-12-12 12:08:00.000|2026-12-12 12:09:00.000|INSUFFICIENT_DATA|ALARM",
+    "rule_id": "t-1-disk_space_used-avg-greater-95-1-min",
+    "device_id": "p2raw-09b8cf5cf2f3-case",
+    "transition": "INSUFFICIENT_DATA -> ALARM",
+    "evaluated_at": 1797077486610
+  },
+  "evidence_assembled": {
+    "device_state_readings": 0,
+    "alarm_snapshots": ["t-1-memory-avg-greater-85-1-min", "t-1-cpu-avg-greater-90-1-min", "t-1-disk_space_used-avg-greater-95-1-min"],
+    "history_events": 3,
+    "history_complete": true,
+    "aggregate_history_rows": 0,
+    "note": "aggregate_history empty: Phase 1 metrics.aggregated used different device_ids; field present in audit payload. device_state empty: only dev-00000 was ever published to device.state."
+  },
+  "matcher": {
+    "candidates_for_rule": 0,
+    "matched": [],
+    "note": "Seeded runbooks use rule_ids cpu-high/memory-high/disk-high; real trigger rule_ids are t-1-*-avg-greater-*-1-min — no candidates is the correct deterministic outcome. Matched-path covered by 33 offline tests."
+  },
+  "outputs": {
+    "diagnostics.events": {
+      "records": 1,
+      "diagnosis_id": "diag-92537993f5475889a7039183",
+      "model_version": "stub-local",
+      "evidence_sent_keys": ["aggregate_history", "alarm_states", "device_id", "device_state", "evaluated_at", "history", "history_complete", "matched_runbook_ids", "matched_runbooks", "rule_id", "runbook_library_version", "runbook_selection", "runbooks", "trigger"]
+    },
+    "diagnostics.device": {"records": 1, "key": "p2raw-09b8cf5cf2f3-case"}
+  },
+  "offline_tests": "33 passed (matcher predicate language + index + orchestration)",
+  "deployed": {
+    "topics": ["diagnostics.events (6p, delete 30d)", "diagnostics.device (6p, compact)"],
+    "subjects": ["diagnostics.events-key", "diagnostics.events-value", "diagnostics.device-key", "diagnostics.device-value"],
+    "terraform": "terraform/phase5/pipeline — 10 resources, prevent_destroy, BACKWARD"
+  },
+  "gaps": [
+    "real model inference (needs ANTHROPIC_API_KEY or Flink AI CONNECTION credential)",
+    "matched-runbook live path (seeded rule_ids don't overlap real t-1-* rule ids)",
+    "trigger-follow consumer loop (--follow flag exists but live test used --event-id replay)",
+    "multi-tenant scope isolation not enforced (POC single tenant)",
+    "aggregate_history empty for this device (Phase 1 device_ids differ)"
+  ]
+}

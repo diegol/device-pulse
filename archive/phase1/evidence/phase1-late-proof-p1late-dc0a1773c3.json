@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "stage": "hold one partition while advancing the others",
+  "run": "p1late-dc0a1773c3",
+  "raw_records": 48,
+  "budget": 80,
+  "window_start_ms": 1797058020000,
+  "window_end_ms": 1797058080000,
+  "topic_partitions": {
+    "telemetry.raw": 12,
+    "telemetry.validated": 12,
+    "metrics.aggregated": 12,
+    "telemetry.late": 6
+  },
+  "validated_records_observed": 48,
+  "late_records": 0,
+  "aggregate_records": 0,
+  "error": "probe timed out during hold one partition while advancing the others",
+  "observed_barrier_watermarks_ms": {},
+  "not_covered": [
+    "other autoscaled topologies",
+    "restart/replay",
+    "load/cost"
+  ],
+  "late_event_ids": [],
+  "post_run_verification": {
+    "validator_group": "phase1-late-p1late-dc0a1773c3-v2",
+    "validator_summary": {"consumed": 48, "validated": 48, "late": 0, "dlq": 0, "dropped": 0},
+    "statement_before_stop": {"phase": "RUNNING", "scaling_state": "OK", "warnings": []},
+    "source_processed_offset_advance_total": 48,
+    "source_offset_evidence": "Compared the retained base statement's last processed offsets with the proof statement's stopped offsets: +15 on partition 0 and +3 on each of partitions 1-11.",
+    "base_writer_phase": "STOPPED",
+    "proof_writer_phase": "STOPPED",
+    "proof_writer_server_updated_at": "2026-12-12T06:50:17.907024Z",
+    "local_validator": "stopped with SIGINT after 48 records; exit 130",
+    "remaining_authorized_records_after_this_run": 32,
+    "follow_up": "The subsequent p1wm-dc0a1773c3 diagnostic used these remaining 32 records; see its separate evidence file. Current remaining budget is zero.",
+    "routing_root_cause": "not established; requires direct runtime watermark and current table-definition diagnostics"
+  }
+}

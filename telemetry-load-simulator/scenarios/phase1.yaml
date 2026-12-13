@@ -1,0 +1,26 @@
+seed: 42
+duration: 4m
+clock:
+  mode: realtime
+fleet:
+  devices: 3
+  tenant_id: t-phase1
+  device_types: [opt]
+  site_tags: [outdoor]
+  emit_interval_seconds: 10
+  labels:
+    app: pos-service
+metrics:
+  - name: memory
+    unit: percent
+    profile: constant
+    base: 60
+  - name: cpu
+    unit: percent
+    profile: constant
+    base: 40
+  - name: disk_space
+    unit: percent
+    profile: constant
+    base: 80
+anomalies: []

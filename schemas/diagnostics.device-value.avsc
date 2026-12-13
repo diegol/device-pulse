@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "DeviceDiagnosis",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "diagnosis_id", "type": "string"},
+    {"name": "trigger_event_id", "type": "string"},
+    {"name": "rule_id", "type": "string"},
+    {"name": "transition", "type": "string"},
+    {"name": "diagnosed_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "probable_cause", "type": "string"},
+    {"name": "confidence", "type": "string"},
+    {"name": "recommended_action", "type": "string"},
+    {"name": "matched_runbook_ids", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "runbook_actions", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "document_links", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "model_version", "type": "string"}
+  ]
+}

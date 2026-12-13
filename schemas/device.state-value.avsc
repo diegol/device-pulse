@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "DeviceMetricState",
+  "namespace": "com.invenco.telemetry",
+  "doc": "Latest validated reading for a (device_id, metric_name) — raw-reading freshness, not a windowed statistic.",
+  "fields": [
+    {"name": "metric_value", "type": "double"},
+    {"name": "unit", "type": "string"},
+    {"name": "ts_device", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "Device's own reading timestamp, epoch ms"},
+    {"name": "ingested_at", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "Validator's trusted clock, epoch ms"},
+    {"name": "seq", "type": "long", "doc": "Per-device sequence from the raw event; detects out-of-order overwrites"},
+    {"name": "tenant_id", "type": "string"},
+    {"name": "app", "type": ["null", "string"], "default": null, "doc": "Mirrors envelope labels.app"},
+    {"name": "device_type", "type": ["null", "string"], "default": null},
+    {"name": "site_tag", "type": ["null", "string"], "default": null}
+  ]
+}

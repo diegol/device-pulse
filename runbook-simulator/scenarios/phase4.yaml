@@ -1,0 +1,35 @@
+# Phase 4 CDC exercise: bounded mutations on top of the v1 seed.
+# Every op commits in its own transaction; committed-ops and expected-state
+# manifests are written for downstream comparison.
+name: phase4-cdc-exercise
+seed: v1
+ops:
+  # Insert: a new disk-space candidate for an existing rule family
+  - id: insert-disk
+    type: insert
+    runbook_id: disk-capacity
+    row:
+      runbook_id: disk-capacity
+      rule_id: disk-high
+      title: Disk capacity trending high
+      content: Inspect volume growth and retention before selecting cleanup actions.
+      recommended_actions: ["Check largest consumers", "Verify retention jobs"]
+      document_links: ["https://example.test/disk-runbook"]
+      device_state_conditions:
+        all: [{metric_name: disk_space_used, unit: percent, op: gte, value: 95, max_age_ms: 300000}]
+      alarm_state_conditions:
+        all: []
+      alarm_history_conditions:
+        all: []
+  # Update: tighten the memory threshold condition on one candidate only
+  - id: update-memory-pressure
+    type: update
+    runbook_id: memory-pressure
+    set:
+      content: Inspect current memory consumers; verify no recent deployment regressed footprint.
+      device_state_conditions:
+        all: [{metric_name: memory, unit: percent, op: gte, value: 92, max_age_ms: 300000}]
+  # Delete: retire one cpu-high candidate; siblings must survive
+  - id: delete-cpu-recurring
+    type: delete
+    runbook_id: cpu-recurring

@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: runbook-materializer
+Version: 0.1.0
+Summary: Map Debezium runbooks.cdc envelopes into normalized runbooks + quarantine
+Requires-Python: >=3.10
+Requires-Dist: confluent-kafka[avro]<3,>=2.4

@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "DeviceConnectivityEvent",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "event_id", "type": "string"},
+    {"name": "device_id", "type": "string"},
+    {"name": "from_state", "type": "string"},
+    {"name": "to_state", "type": "string"},
+    {"name": "last_contact", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "threshold_ms", "type": "long"},
+    {"name": "evaluated_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "metric_count", "type": "int"},
+    {"name": "timestamp_field", "type": "string"}
+  ]
+}

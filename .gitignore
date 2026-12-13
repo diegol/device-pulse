@@ -1,0 +1,22 @@
+# secrets
+credentials.env
+*.env
+!*.env.example
+
+# terraform state & plans (contain sensitive values)
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+.terraform.lock.hcl
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local artifacts
+*.db
+nohup.out
+*.log

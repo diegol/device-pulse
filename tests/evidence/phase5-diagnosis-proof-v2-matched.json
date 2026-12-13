@@ -1,0 +1,44 @@
+{
+  "run_id": "p5dg-matched",
+  "status": "passed",
+  "date": "2026-12-12",
+  "note": "Live TRUE-match path: updated v1 seed (t-1-* rule_ids) propagated Postgres -> Debezium -> runbooks.cdc -> materializer -> runbooks; 2 device.state readings published for the trigger device; deterministic matcher produced a multi-runbook match.",
+  "seed_propagation": {
+    "impl_seed": "runbook-simulator/seeds/v1-runbooks-seed.json synced to docs-home commit 66934f9 (rule_ids aligned to t-1-<metric>-avg-greater-<n>-1-min)",
+    "db_apply": "INSERT ... ON CONFLICT DO UPDATE WHERE runbooks IS DISTINCT FROM excluded — 5 rows applied, cpu-recurring resurrected",
+    "cdc_observed": ["4 u events", "1 c event (cpu-recurring re-insert)"],
+    "runbooks_latest": "5 seed rows carry t-1-* rule_ids; disk-capacity (scenario row) unchanged at disk-high"
+  },
+  "device_state_published": [
+    {"device_id": "p2raw-09b8cf5cf2f3-case", "metric_name": "ambient_temp", "metric_value": 42.5, "unit": "celsius", "ts_device": 1797077426610},
+    {"device_id": "p2raw-09b8cf5cf2f3-case", "metric_name": "memory", "metric_value": 92.0, "unit": "percent", "ts_device": 1797077441610}
+  ],
+  "trigger": "alert-transition-v2|t-1-cpu-avg-greater-90-1-min|p2raw-09b8cf5cf2f3-case|...|INSUFFICIENT_DATA|ALARM (evaluated_at 1797077486610)",
+  "matcher_outcomes": {
+    "cpu-memory": "TRUE",
+    "cpu-thermal": "TRUE",
+    "cpu-recurring": "FALSE (needs 3x OK->ALARM history; none present)",
+    "unknown_reasons": {}
+  },
+  "outputs": {
+    "diagnostics.events": {
+      "diagnosis_id": "diag-e4d1262ae1a6587cac797f9b",
+      "matched_runbook_ids": ["cpu-memory", "cpu-thermal"],
+      "runbook_actions": ["Inspect process CPU and memory use", "Correlate recent device changes", "Check cooling and ventilation"],
+      "document_links": ["https://www.postgresql.org/docs/current/using-explain.html", "https://www.postgresql.org/docs/current/monitoring-stats.html"],
+      "model_version": "stub-local"
+    },
+    "diagnostics.device": "latest record superseded to the cpu diagnosis (previous disk diagnosis preserved in events)"
+  },
+  "real_inference": {
+    "model": "anthropic.claude-sonnet-4-6(confluent-managed)",
+    "path": "Confluent Managed Model Inference — CREATE MODEL provider='confluent' on the AWS pool (Bedrock-hosted), invoked via bounded ML_PREDICT statements through the Flink REST API; no provider key required (FLINK_API_KEY/SECRET only)",
+    "result": "confidence=high; probable_cause and cited evidence reference all signals (CPU 91%, memory 92%, disk 96%, ambient 42.5C, three sibling alarms, outdoor site); raw_output preserves model JSON",
+    "note": "ADR-0001's premise (provider credentials in CONNECTION) is outdated — managed inference needs no key. Same diagnosis_id as the stub record (deterministic per trigger); both records coexist on diagnostics.events."
+  },
+  "still_unproven": [
+    "--follow tail mode",
+    "multi-tenant scope isolation",
+    "model per-trigger cost/latency bounds (one bounded statement per trigger, ~20s)"
+  ]
+}

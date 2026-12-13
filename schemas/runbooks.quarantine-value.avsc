@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "QuarantineRecord",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "error_type", "type": "string"},
+    {"name": "error_detail", "type": "string"},
+    {"name": "source_topic", "type": "string"},
+    {"name": "source_partition", "type": "int"},
+    {"name": "source_offset", "type": "long"},
+    {"name": "failed_at_ms", "type": "long"},
+    {"name": "payload", "type": "string"}
+  ]
+}

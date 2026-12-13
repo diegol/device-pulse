@@ -1,0 +1,24 @@
+{
+  "writers": {
+    "events": {
+      "phase": "STOPPED",
+      "stopped": true
+    },
+    "state": {
+      "phase": "STOPPED",
+      "stopped": true
+    },
+    "rejections": {
+      "phase": "STOPPED",
+      "stopped": true
+    },
+    "scalar": {
+      "phase": "STOPPED",
+      "stopped": true
+    }
+  },
+  "all_quiescent": true,
+  "deleted": 0,
+  "resumed": 0,
+  "kafka_publications": 0
+}

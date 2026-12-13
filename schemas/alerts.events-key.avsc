@@ -1,0 +1,7 @@
+{
+  "type": "record", "name": "AlertEventKey", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "rule_id", "type": "string"},
+    {"name": "device_id", "type": "string"}
+  ]
+}

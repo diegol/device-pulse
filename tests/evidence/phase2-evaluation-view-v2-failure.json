@@ -1,0 +1,92 @@
+{
+  "statements": [
+    {
+      "name": "phase2-alert-evaluations-v2",
+      "status": {
+        "detail": "Internal error occurred. Statement: phase2-alert-evaluations-v2",
+        "duration": "PT0.041440371S",
+        "end_time": "2026-12-12T10:32:03.573742371Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:32:03.559259963Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      },
+      "spec": {
+        "compute_pool_id": "lfcp-yoxm9jj",
+        "execution_mode": "STREAMING",
+        "principal": "sa-8mr8kz7",
+        "properties": {
+          "sql.current-catalog": "confluent-telemetry-signals",
+          "sql.current-database": "confluent-telemetry-signals-cluster",
+          "sql.local-time-zone": "UTC",
+          "sql.tables.scan.idle-timeout": "60 s"
+        },
+        "statement": "CREATE VIEW `phase2_alert_evaluations` AS\nWITH selected AS (\n  SELECT event_time, evaluation_start, evaluation_end, metric_name, device_id,\n    observed_value, sample_count, rule_id,\n    CASE metric_name\n      WHEN 't-1-cpu-avg-1-min' THEN 90.0\n      WHEN 't-1-memory-avg-1-min' THEN 85.0\n      ELSE 95.0\n    END AS threshold,\n    CASE metric_name\n      WHEN 't-1-cpu-avg-1-min' THEN 'CPU 60-second average above 90 percent; clears at or below 90.'\n      WHEN 't-1-memory-avg-1-min' THEN 'Memory 60-second average above 85 percent; clears at or below 85.'\n      ELSE 'Disk space used 60-second average above 95 percent; clears at or below 95.'\n    END AS description,\n    MAP['tenant_id', 't-1', 'device_id', device_id, 'device_type', device_type,\n        'site_tag', site_tag, 'app', 'pos-service'] AS dimensions\n  FROM `phase2_input_windows`\n  WHERE input_valid = 1 AND variant_count = 1\n), evaluated AS (\n  SELECT *, CASE WHEN observed_value > threshold THEN 'ALARM' ELSE 'OK' END AS alarm_state\n  FROM selected\n), previous_states AS (\n  SELECT *, LAG(alarm_state, 1, 'INSUFFICIENT_DATA') OVER same_alarm AS previous_state\n  FROM evaluated\n  WINDOW same_alarm AS (\n    PARTITION BY rule_id, device_id ORDER BY event_time\n  )\n)\nSELECT *, CURRENT_TIMESTAMP AS evaluated_at,\n  alarm_state <> previous_state AS is_transition,\n  60 AS period_seconds, 'avg' AS statistic, '>' AS comparison,\n  CAST(NULL AS DOUBLE) AS clear_threshold, 1 AS evaluation_periods,\n  'ignore' AS missing_data, 'warning' AS severity,\n  ARRAY_REMOVE(ARRAY[''], '') AS notify\nFROM previous_states;\n",
+        "stopped": false
+      }
+    },
+    {
+      "name": "phase2-inspect-evaluation-view-v1",
+      "status": {
+        "detail": "Table `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`phase2_alert_evaluations` does not exist, or you do not have access to it. Check the name, the current catalog and database, and your permissions. If the cluster is private, connect through a private network.",
+        "duration": "PT0.061337826S",
+        "end_time": "2026-12-12T10:32:11.129460826Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:32:11.11346924Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      },
+      "spec": {
+        "compute_pool_id": "lfcp-yoxm9jj",
+        "execution_mode": "STREAMING",
+        "principal": "sa-8mr8kz7",
+        "properties": {
+          "sql.current-catalog": "confluent-telemetry-signals",
+          "sql.current-database": "confluent-telemetry-signals-cluster",
+          "sql.local-time-zone": "UTC"
+        },
+        "statement": "SHOW CREATE VIEW `phase2_alert_evaluations`;",
+        "stopped": false
+      }
+    },
+    {
+      "name": "phase2-inspect-evaluation-view-v2",
+      "status": {
+        "detail": "Table `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`phase2_alert_evaluations` does not exist, or you do not have access to it. Check the name, the current catalog and database, and your permissions. If the cluster is private, connect through a private network.",
+        "duration": "PT0.060582075S",
+        "end_time": "2026-12-12T10:32:27.814414075Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:32:27.79947696Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      },
+      "spec": {
+        "compute_pool_id": "lfcp-yoxm9jj",
+        "execution_mode": "STREAMING",
+        "principal": "sa-8mr8kz7",
+        "properties": {
+          "sql.current-catalog": "confluent-telemetry-signals",
+          "sql.current-database": "confluent-telemetry-signals-cluster",
+          "sql.local-time-zone": "UTC"
+        },
+        "statement": "SHOW CREATE VIEW `phase2_alert_evaluations`;",
+        "stopped": false
+      }
+    }
+  ],
+  "kafka_publications": 0,
+  "continuous_writers_created": 0,
+  "probe_sequence_stopped_after_failed_view_creation": true
+}

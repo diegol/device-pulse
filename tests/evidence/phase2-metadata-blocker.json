@@ -1,0 +1,22 @@
+{
+  "status": "blocked",
+  "environment_id": "env-61o2gj",
+  "compute_pool_id": "lfcp-yoxm9jj",
+  "approved_stage1_result": {"topics_created": 2, "schemas_created": 8, "compatibility_configs_created": 8, "changed": 0, "destroyed": 0},
+  "metadata_statements": {
+    "phase2-scalar-format-v1": "COMPLETED",
+    "phase2-state-format-v1": "COMPLETED",
+    "phase2-events-format-v1": "COMPLETED",
+    "phase2-rejections-format-v1": "FAILED",
+    "phase2-scalar-watermark-v1": "NOT_CREATED"
+  },
+  "failure_detail": "Key columns must appear at the beginning of the table schema. Also, DISTRIBUTED BY key names must be in the same order as the key schema columns.",
+  "root_cause": "The rejection table auto-merges its key fields with value columns because both fields also occur in the value schema. The original value field order begins rule_id, device_id, metric_name but the key/distribution order is metric_name, device_id. Unlike the other tables, this inferred table has no key_ aliases and value.fields-include=all.",
+  "proposed_correction": "Reorder the existing value fields to metric_name, device_id, rule_id without changing their names/types/defaults or any key bytes. Retain merged columns and value.fields-include=all. Use corrected format statement v2 only after explicit retirement approval for failed v1. Keep prevent_destroy unchanged.",
+  "schema_registry_compatibility_test": {"subject": "alerts.evaluation-rejections-value", "mode": "BACKWARD", "compatible": true, "registered": false},
+  "local_verification": {"phase2_python_tests_passed": 34, "ruff": "passed", "phase2_terraform_mock_tests_passed": 7},
+  "phase1_status": {"aggregate-device-app-1m": "STOPPED", "phase1-aggregate-with-late-proof-v1": "STOPPED"},
+  "kafka_test_publications": 0,
+  "phase2_continuous_writers_created": 0,
+  "retirement_or_live_schema_correction_performed": false
+}

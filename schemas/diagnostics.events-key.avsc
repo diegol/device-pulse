@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "DiagnosisEventKey",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "device_id", "type": "string"},
+    {"name": "diagnosis_id", "type": "string"}
+  ]
+}

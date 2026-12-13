@@ -1,0 +1,25 @@
+{
+  "type": "record",
+  "name": "DiagnosisEvent",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "diagnosis_id", "type": "string"},
+    {"name": "trigger_event_id", "type": "string"},
+    {"name": "rule_id", "type": "string"},
+    {"name": "device_id", "type": "string"},
+    {"name": "metric_name", "type": "string"},
+    {"name": "transition", "type": "string"},
+    {"name": "evaluated_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "diagnosed_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "probable_cause", "type": "string"},
+    {"name": "confidence", "type": "string"},
+    {"name": "evidence", "type": {"type": "array", "items": "string"}},
+    {"name": "recommended_action", "type": "string"},
+    {"name": "matched_runbook_ids", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "runbook_actions", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "document_links", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "evidence_sent", "type": "string"},
+    {"name": "model_version", "type": "string"},
+    {"name": "raw_output", "type": ["null", "string"], "default": null}
+  ]
+}

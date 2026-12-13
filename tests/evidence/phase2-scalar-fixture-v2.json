@@ -1,0 +1,1161 @@
+{
+  "version": 1,
+  "run_id": "p2-51dbd999f56d",
+  "partitions": 12,
+  "records": [
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 90,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 85,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 90,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 85,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-first-breach",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-first-breach",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 90,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-conflict",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-conflict",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 91.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-conflict",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-conflict",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 99.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-2",
+        "device_id": "p2-51dbd999f56d-wrong-tenant",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-2",
+          "device_id": "p2-51dbd999f56d-wrong-tenant",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d|pipe",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d|pipe",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-count-0",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-count-0",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95.0,
+        "sample_count": 0
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-count--1",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-count--1",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 95.0,
+        "sample_count": -1
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-temperature-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-unrelated",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069240000,
+        "window_end": 1797069300000,
+        "period_seconds": 60,
+        "metric_name": "t-1-temperature-avg-1-min",
+        "source_metric_name": "temperature",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-unrelated",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 30.0,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 91,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 86,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 96,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 91,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 86,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069300000,
+        "window_end": 1797069360000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 96,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 92,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 87,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 97,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 92,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 87,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069360000,
+        "window_end": 1797069420000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 97,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069420000,
+        "window_end": 1797069480000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": null,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 89,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 84,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-a",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-a",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 94,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-cpu-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-cpu-avg-1-min",
+        "source_metric_name": "cpu",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 89,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 84,
+        "sample_count": 12
+      }
+    ],
+    [
+      {
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2-51dbd999f56d-b",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      {
+        "window_start": 1797069480000,
+        "window_end": 1797069540000,
+        "period_seconds": 60,
+        "metric_name": "t-1-disk_space_used-avg-1-min",
+        "source_metric_name": "disk_space_used",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "device_id": "p2-51dbd999f56d-b",
+          "device_type": "opt",
+          "site_tag": "outdoor",
+          "app": "pos-service"
+        },
+        "value": 94,
+        "sample_count": 12
+      }
+    ]
+  ],
+  "publication_count": 51,
+  "coverage": [
+    "scalar-to-alert",
+    "three thresholds",
+    "two devices",
+    "boundary equality",
+    "first breach",
+    "null/nonpositive ignored",
+    "identical duplicate",
+    "conflicting duplicate",
+    "invalid metadata",
+    "Avro key/value",
+    "deterministic event IDs"
+  ],
+  "not_covered": [
+    "raw-to-scalar",
+    "same-statement restart",
+    "failure recovery",
+    "cold rebuild",
+    "post-watermark late behavior",
+    "load/cost",
+    "production cutover"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "QuarantineKey",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "key", "type": "string"}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "run_id": "p2raw-491102170ef6",
+  "publication_count": 45,
+  "progress": [
+    "p2raw-491102170ef6-progress-0",
+    "p2raw-491102170ef6-progress-1",
+    "p2raw-491102170ef6-progress-2",
+    "p2raw-491102170ef6-progress-3",
+    "p2raw-491102170ef6-progress-4",
+    "p2raw-491102170ef6-progress-5",
+    "p2raw-491102170ef6-progress-6",
+    "p2raw-491102170ef6-progress-7",
+    "p2raw-491102170ef6-progress-15",
+    "p2raw-491102170ef6-progress-16",
+    "p2raw-491102170ef6-progress-19",
+    "p2raw-491102170ef6-progress-26"
+  ],
+  "devices": [
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-case",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-0",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-1",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-2",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-3",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-4",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-5",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-6",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-7",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-15",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-16",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-19",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    },
+    {
+      "tenant_id": "t-1",
+      "device_id": "p2raw-491102170ef6-progress-26",
+      "device_type": "opt",
+      "site_tag": "outdoor",
+      "site_id": "poc-site"
+    }
+  ]
+}

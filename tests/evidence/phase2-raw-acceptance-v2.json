@@ -1,0 +1,70 @@
+{
+  "run_id": "p2raw-491102170ef6",
+  "status": "failed",
+  "enqueued": 45,
+  "published": 45,
+  "budget": 45,
+  "readiness_history": [
+    {
+      "elapsed_seconds": 3.21,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    },
+    {
+      "elapsed_seconds": 8.26,
+      "phases": {
+        "scalar": "RUNNING",
+        "state": "RUNNING",
+        "events": "RUNNING",
+        "rejections": "RUNNING"
+      }
+    }
+  ],
+  "decoded_output": [
+    {
+      "topic": "metrics.aggregated.scalar",
+      "key": {
+        "metric_name": "t-1-memory-avg-1-min",
+        "period_seconds": 60,
+        "tenant_id": "t-1",
+        "device_id": "p2raw-491102170ef6-case",
+        "device_type": "opt",
+        "site_tag": "outdoor",
+        "app": "pos-service"
+      },
+      "value": {
+        "window_start": 1797074280000,
+        "window_end": 1797074340000,
+        "period_seconds": 60,
+        "metric_name": "t-1-memory-avg-1-min",
+        "source_metric_name": "memory",
+        "statistic": "avg",
+        "unit": "percent",
+        "dimensions": {
+          "tenant_id": "t-1",
+          "app": "pos-service",
+          "site_tag": "outdoor",
+          "device_type": "opt",
+          "device_id": "p2raw-491102170ef6-case"
+        },
+        "value": 86.0,
+        "sample_count": 3
+      }
+    }
+  ],
+  "not_covered": [
+    "late-after-watermark",
+    "managed restart",
+    "cold replay",
+    "load/cost"
+  ],
+  "error": "AssertionError: unexpected or duplicate output",
+  "validator_log": [
+    "%4|1797074292.836|GETPID|telemetry-validator-producer#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker sasl_ssl://lkc-w7p5yxm.us-east-1.aws.public.confluent.cloud:9092/bootstrap: Local: Broker handle destroyed without termination: retrying",
+    "validator ready: initial partition positions resolved"
+  ]
+}

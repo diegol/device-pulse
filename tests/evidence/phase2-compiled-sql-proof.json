@@ -1,0 +1,36 @@
+{
+  "environment_id": "env-61o2gj",
+  "compute_pool_id": "lfcp-yoxm9jj",
+  "writer_sql": [
+    {
+      "writer": "events",
+      "diagnostic": "phase2-explain-events-v3",
+      "phase": "COMPLETED",
+      "byte_identical": true,
+      "sha256": "3bda8d5b5423d00f1613eeb1f79eebc47d3878b3d6fd96cca44ae3d53d48f3f1"
+    },
+    {
+      "writer": "rejections",
+      "diagnostic": "phase2-explain-rejections-v3",
+      "phase": "COMPLETED",
+      "byte_identical": true,
+      "sha256": "fb8fa0e22e66c5e89ec8d06368a572958559c27576810effd7baf179e269819d"
+    },
+    {
+      "writer": "scalar",
+      "diagnostic": "phase2-explain-scalar-v1",
+      "phase": "COMPLETED",
+      "byte_identical": true,
+      "sha256": "8a2a1aae7ab69713de8ee196fc0143afc0e8376e382d72c4ac85cc9d84b1c704"
+    },
+    {
+      "writer": "state",
+      "diagnostic": "phase2-explain-state-v3",
+      "phase": "COMPLETED",
+      "byte_identical": true,
+      "sha256": "1817192f8220abebd4998b1f5c214d28689c54f20a42fe512a2903e534158a73"
+    }
+  ],
+  "kafka_publications": 0,
+  "writers_applied": false
+}

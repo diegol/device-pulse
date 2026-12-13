@@ -1,0 +1,37 @@
+{
+  "status": "preflight_failed",
+  "run_id": "p2-82a6c2315a2b",
+  "approved_input_budget": 51,
+  "published": 0,
+  "budget_consumed": 0,
+  "phase2_writers": {
+    "scalar": "STOPPED",
+    "state": "STOPPED",
+    "events": "STOPPED",
+    "rejections": "STOPPED"
+  },
+  "phase1_writers": {
+    "aggregate-device-app-1m": "STOPPED",
+    "phase1-aggregate-with-late-proof-v1": "STOPPED"
+  },
+  "offset_audit": {
+    "metrics.aggregated.scalar": {
+      "all_high_offsets_zero": true,
+      "retained_offset_span": 0
+    },
+    "alerts.state": {
+      "all_high_offsets_zero": true,
+      "retained_offset_span": 0
+    },
+    "alerts.events": {
+      "all_high_offsets_zero": true,
+      "retained_offset_span": 0
+    },
+    "alerts.evaluation-rejections": {
+      "all_high_offsets_zero": true,
+      "retained_offset_span": 0
+    }
+  },
+  "failure": "Readiness guard rejected transient writer status before any Kafka producer was constructed. The first-preflight status snapshot was not captured.",
+  "fixture_marker_retained": "tests/evidence/phase2-scalar-fixture.executed"
+}

@@ -1,0 +1,67 @@
+{
+  "statements": [
+    {
+      "name": "phase2-input-windows-v1",
+      "status": {
+        "detail": "Command completed successfully.",
+        "duration": "PT15.321590429S",
+        "end_time": "2026-12-12T10:25:16.088657429Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {},
+          "sql_kind": "CREATE_VIEW",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "spec": {
+        "compute_pool_id": "lfcp-yoxm9jj",
+        "execution_mode": "STREAMING",
+        "principal": "sa-8mr8kz7",
+        "properties": {
+          "sql.current-catalog": "confluent-telemetry-signals",
+          "sql.current-database": "confluent-telemetry-signals-cluster",
+          "sql.local-time-zone": "UTC",
+          "sql.tables.scan.idle-timeout": "60 s"
+        },
+        "statement": "CREATE VIEW `phase2_input_windows` AS\nWITH candidates AS (\n  SELECT\n    window_end AS event_time, window_start AS evaluation_start, window_end AS evaluation_end,\n    metric_name, key_device_id AS device_id, key_device_type AS device_type,\n    key_site_tag AS site_tag, `value` AS observed_value, sample_count,\n    CASE metric_name\n      WHEN 't-1-cpu-avg-1-min' THEN 't-1-cpu-avg-greater-90-1-min'\n      WHEN 't-1-memory-avg-1-min' THEN 't-1-memory-avg-greater-85-1-min'\n      ELSE 't-1-disk_space_used-avg-greater-95-1-min'\n    END AS rule_id,\n    CASE WHEN COALESCE(\n      key_metric_name = metric_name AND key_period_seconds = 60 AND period_seconds = 60\n      AND key_tenant_id = 't-1' AND key_app = 'pos-service'\n      AND CHAR_LENGTH(TRIM(key_device_id)) > 0 AND POSITION('|' IN key_device_id) = 0\n      AND CHAR_LENGTH(TRIM(key_device_type)) > 0 AND CHAR_LENGTH(TRIM(key_site_tag)) > 0\n      AND unit = 'percent' AND statistic = 'avg' AND `value` BETWEEN 0.0 AND 100.0\n      AND metric_name = CONCAT('t-1-', source_metric_name, '-avg-1-min')\n      AND source_metric_name IN ('cpu', 'memory', 'disk_space_used')\n      AND window_end = window_start + INTERVAL '1' MINUTE\n      AND window_start = FLOOR(window_start TO MINUTE)\n      AND CARDINALITY(dimensions) = 5\n      AND dimensions['tenant_id'] = key_tenant_id AND dimensions['device_id'] = key_device_id\n      AND dimensions['device_type'] = key_device_type AND dimensions['site_tag'] = key_site_tag\n      AND dimensions['app'] = key_app,\n      FALSE) THEN 1 ELSE 0 END AS input_valid\n  FROM `metrics.aggregated.scalar`\n  WHERE metric_name IN ('t-1-cpu-avg-1-min', 't-1-memory-avg-1-min', 't-1-disk_space_used-avg-1-min')\n    AND `value` IS NOT NULL AND sample_count > 0\n)\nSELECT\n  window_time AS event_time, evaluation_start, evaluation_end, metric_name, device_id, rule_id,\n  MIN(device_type) AS device_type, MIN(site_tag) AS site_tag,\n  MIN(observed_value) AS observed_value, MIN(sample_count) AS sample_count,\n  MIN(input_valid) AS input_valid,\n  COUNT(DISTINCT JSON_OBJECT(\n    'value' VALUE CAST(observed_value AS STRING), 'sample_count' VALUE sample_count,\n    'device_type' VALUE device_type, 'site_tag' VALUE site_tag\n  )) AS variant_count,\n  COUNT(*) AS record_count\nFROM TABLE(TUMBLE(TABLE candidates, DESCRIPTOR(event_time), INTERVAL '1' SECOND))\nGROUP BY window_start, window_end, window_time, evaluation_start, evaluation_end,\n  metric_name, device_id, rule_id;\n",
+        "stopped": false
+      }
+    },
+    {
+      "name": "phase2-alert-evaluations-v1",
+      "status": {
+        "detail": "SQL validation failed. Error from line 17, column 8 to line 17, column 29.\n\nCaused by: Table (or view) 'phase2_input_windows' does not exist, may be on a private cluster, or you do not have permission to access it.\nIf the cluster is private, please connect using a private network.\nUsing current catalog 'confluent-telemetry-signals' and current database 'confluent-telemetry-signals-cluster'.",
+        "duration": "PT0.041769924S",
+        "end_time": "2026-12-12T10:25:07.866691924Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "FAILED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:25:07.850377729Z",
+          "scaling_state": "OK"
+        },
+        "warnings": []
+      },
+      "spec": {
+        "compute_pool_id": "lfcp-yoxm9jj",
+        "execution_mode": "STREAMING",
+        "principal": "sa-8mr8kz7",
+        "properties": {
+          "sql.current-catalog": "confluent-telemetry-signals",
+          "sql.current-database": "confluent-telemetry-signals-cluster",
+          "sql.local-time-zone": "UTC",
+          "sql.tables.scan.idle-timeout": "60 s"
+        },
+        "statement": "CREATE VIEW `phase2_alert_evaluations` AS\nWITH selected AS (\n  SELECT event_time, evaluation_start, evaluation_end, metric_name, device_id,\n    observed_value, sample_count, rule_id,\n    CASE metric_name\n      WHEN 't-1-cpu-avg-1-min' THEN 90.0\n      WHEN 't-1-memory-avg-1-min' THEN 85.0\n      ELSE 95.0\n    END AS threshold,\n    CASE metric_name\n      WHEN 't-1-cpu-avg-1-min' THEN 'CPU 60-second average above 90 percent; clears at or below 90.'\n      WHEN 't-1-memory-avg-1-min' THEN 'Memory 60-second average above 85 percent; clears at or below 85.'\n      ELSE 'Disk space used 60-second average above 95 percent; clears at or below 95.'\n    END AS description,\n    MAP['tenant_id', 't-1', 'device_id', device_id, 'device_type', device_type,\n        'site_tag', site_tag, 'app', 'pos-service'] AS dimensions\n  FROM `phase2_input_windows`\n  WHERE input_valid = 1 AND variant_count = 1\n), evaluated AS (\n  SELECT *, CASE WHEN observed_value > threshold THEN 'ALARM' ELSE 'OK' END AS alarm_state\n  FROM selected\n), previous_states AS (\n  SELECT *, LAG(alarm_state, 1, 'INSUFFICIENT_DATA') OVER same_alarm AS previous_state\n  FROM evaluated\n  WINDOW same_alarm AS (\n    PARTITION BY rule_id, device_id ORDER BY event_time\n  )\n)\nSELECT *, CURRENT_TIMESTAMP AS evaluated_at,\n  alarm_state <> previous_state AS is_transition,\n  60 AS period_seconds, 'avg' AS statistic, '>' AS comparison,\n  CAST(NULL AS DOUBLE) AS clear_threshold, 1 AS evaluation_periods,\n  'ignore' AS missing_data, 'warning' AS severity,\n  ARRAY_REMOVE(ARRAY[''], '') AS notify\nFROM previous_states;\n",
+        "stopped": false
+      }
+    }
+  ],
+  "kafka_publications": 0
+}

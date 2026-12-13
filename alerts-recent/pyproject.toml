@@ -1,0 +1,12 @@
+[project]
+name = "alerts-recent"
+version = "0.1.0"
+description = "alerts.events -> alerts.recent bounded per-device history projection"
+requires-python = ">=3.11"
+dependencies = ["confluent-kafka[avro]>=2.4"]
+
+[project.scripts]
+alerts-recent = "alerts_recent.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

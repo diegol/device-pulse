@@ -1,0 +1,16 @@
+# Remainder of phase4.yaml after the first-run partial commit (insert-disk
+# already committed; update + delete had not). Re-running a committed
+# transaction is not silently repeated — this is a fresh scenario.
+name: phase4-cdc-remaining
+seed: v1
+ops:
+  - id: update-memory-pressure
+    type: update
+    runbook_id: memory-pressure
+    set:
+      content: Inspect current memory consumers; verify no recent deployment regressed footprint.
+      device_state_conditions:
+        all: [{metric_name: memory, unit: percent, op: gte, value: 92, max_age_ms: 300000}]
+  - id: delete-cpu-recurring
+    type: delete
+    runbook_id: cpu-recurring

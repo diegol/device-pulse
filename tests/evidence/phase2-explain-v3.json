@@ -1,0 +1,164 @@
+{
+  "statements": [
+    {
+      "name": "phase2-explain-state-v3",
+      "status": {
+        "detail": "",
+        "duration": "PT0.181636451S",
+        "end_time": "2026-12-12T10:24:27.427862451Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:24:27.366793446Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T10:24:27.350924Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-state-v3/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [7]\n  +- StreamCalc [6]\n    +- StreamGlobalWindowAggregate [5]\n      +- StreamExchange [4]\n        +- StreamLocalWindowAggregate [3]\n          +- StreamCalc [2]\n            +- StreamTableSourceScan [1]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[7] StreamSink\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.state`\nPrimary key: (key_rule_id,key_device_id)\nChangelog mode: upsert\nState size: low\nKey format: avro-registry\nKey registry schemas: (:.:alerts.state/100008)\nValue format: avro-registry\nValue registry schemas: (:.:alerts.state/100011)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-explain-events-v3",
+      "status": {
+        "detail": "",
+        "duration": "PT0.185359116S",
+        "end_time": "2026-12-12T10:24:30.389807116Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:24:30.363471106Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T10:24:30.319335Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-events-v3/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [10]\n  +- StreamCalc [9]\n    +- StreamOverAggregate [8]\n      +- StreamExchange [7]\n        +- StreamCalc [6]\n          +- StreamGlobalWindowAggregate [5]\n            +- StreamExchange [4]\n              +- StreamLocalWindowAggregate [3]\n                +- StreamCalc [2]\n                  +- StreamTableSourceScan [1]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[8] StreamOverAggregate\nChangelog mode: append\nState size: low\nState TTL: never\n\n[10] StreamSink\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.events`\nChangelog mode: append\nState size: low\nKey format: avro-registry\nKey registry schemas: (:.:alerts.events/100008)\nValue format: avro-registry\nValue registry schemas: (:.:alerts.events/100007)\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "phase2-explain-rejections-v3",
+      "status": {
+        "detail": "",
+        "duration": "PT0.199062364S",
+        "end_time": "2026-12-12T10:24:33.317648364Z",
+        "identity": "crn://confluent.cloud/organization=b7003503-c0c2-47a7-b311-c81a88c85859/service-account=sa-8mr8kz7",
+        "network_kind": "PUBLIC",
+        "phase": "COMPLETED",
+        "scaling_status": {
+          "last_updated": "2026-12-12T10:24:33.216260105Z",
+          "scaling_state": "OK"
+        },
+        "traits": {
+          "connection_refs": [],
+          "is_append_only": true,
+          "is_bounded": true,
+          "schema": {
+            "columns": [
+              {
+                "name": "EXPLAIN",
+                "type": {
+                  "length": 2147483647,
+                  "nullable": false,
+                  "type": "VARCHAR"
+                }
+              }
+            ]
+          },
+          "sql_kind": "EXPLAIN",
+          "upsert_columns": null
+        },
+        "warnings": []
+      },
+      "results": {
+        "api_version": "sql/v1",
+        "kind": "StatementResult",
+        "metadata": {
+          "created_at": "2026-12-12T10:24:33.203608Z",
+          "next": "",
+          "self": "https://flink.us-east-1.aws.confluent.cloud/sql/v1/organizations/b7003503-c0c2-47a7-b311-c81a88c85859/environments/env-61o2gj/statements/phase2-explain-rejections-v3/results"
+        },
+        "results": {
+          "data": [
+            {
+              "row": [
+                "== Physical Plan ==\n\nStreamSink [7]\n  +- StreamCalc [6]\n    +- StreamGlobalWindowAggregate [5]\n      +- StreamExchange [4]\n        +- StreamLocalWindowAggregate [3]\n          +- StreamCalc [2]\n            +- StreamTableSourceScan [1]\n\n== Physical Details ==\n\n[1] StreamTableSourceScan\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`metrics.aggregated.scalar`\nChangelog mode: append\nState size: low\nStartup mode: latest-offset\nKey format: avro-registry\nKey registry schemas: (:.:metrics.aggregated.scalar/100004)\nValue format: avro-registry\nValue registry schemas: (:.:metrics.aggregated.scalar/100009)\n\n[3] StreamLocalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[5] StreamGlobalWindowAggregate\nChangelog mode: append\nState size: medium\n\n[7] StreamSink\nTable: `confluent-telemetry-signals`.`confluent-telemetry-signals-cluster`.`alerts.evaluation-rejections`\nChangelog mode: append\nState size: low\nKey format: avro-registry\nKey registry schemas: (:.:alerts.evaluation-rejections/100010)\nValue format: avro-registry\nValue registry schemas: (:.:alerts.evaluation-rejections/100012)\n"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "kafka_publications": 0
+}

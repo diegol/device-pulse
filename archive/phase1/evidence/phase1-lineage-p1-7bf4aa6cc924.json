@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "purpose": "Separately approved 20-record lineage run after role-specific client.id update",
+  "run": "p1-7bf4aa6cc924",
+  "raw_records": 20,
+  "remaining_publication_budget": 0,
+  "validator_summary": {"consumed": 20, "validated": 20, "late": 0, "dlq": 0, "dropped": 0},
+  "aggregate_groups_verified": 5,
+  "coverage": ["raw-to-aggregate", "arithmetic", "metric/tenant/app isolation", "Avro key/value"],
+  "not_covered": ["closed-window late routing", "recovery/replay acceptance", "load/cost", "multi-device isolation"],
+  "client_ids": ["telemetry-test-producer", "telemetry-test-output-reader", "telemetry-validator-consumer", "telemetry-validator-producer"],
+  "deployment": {
+    "method": "Reviewed targeted base-only Terraform stopped-field updates",
+    "resume": {"add": 0, "change": 1, "destroy": 0},
+    "stop": {"add": 0, "change": 1, "destroy": 0},
+    "base_writer_final_phase": "STOPPED",
+    "base_writer_updated_at": "2026-12-12T08:48:22.034827Z",
+    "late_proof_final_phase": "STOPPED",
+    "late_proof_updated_at": "2026-12-12T06:50:17.907024Z",
+    "corrected_late_sql_deployed": false,
+    "topics_schemas_or_state_deleted": false
+  },
+  "validator_final_state": "Exited normally after max-events 20",
+  "lineage_ui_verified": false,
+  "lineage_note": "Actual raw-to-aggregate traffic passed. Inspect the full-lineage time window covering 08:48 UTC; historical rdkafka entries may coexist with named clients."
+}

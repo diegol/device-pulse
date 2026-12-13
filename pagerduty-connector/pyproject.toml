@@ -1,0 +1,12 @@
+[project]
+name = "pagerduty-connector"
+version = "0.1.0"
+description = "alerts.events -> PagerDuty Events API v2 (Phase 6)"
+requires-python = ">=3.11"
+dependencies = ["confluent-kafka[avro]>=2.4"]
+
+[project.scripts]
+pagerduty-connector = "pagerduty_connector.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

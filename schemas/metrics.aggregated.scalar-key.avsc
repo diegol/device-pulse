@@ -1,0 +1,12 @@
+{
+  "type": "record", "name": "MetricSeriesKey", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "metric_name", "type": "string"},
+    {"name": "period_seconds", "type": "int"},
+    {"name": "tenant_id", "type": "string"},
+    {"name": "device_id", "type": "string"},
+    {"name": "device_type", "type": "string"},
+    {"name": "site_tag", "type": "string"},
+    {"name": "app", "type": "string"}
+  ]
+}

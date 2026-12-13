@@ -1,0 +1,15 @@
+{
+  "type": "record", "name": "ScalarAggregatedMetric", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "window_start", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "window_end", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "period_seconds", "type": "int"},
+    {"name": "metric_name", "type": "string"},
+    {"name": "source_metric_name", "type": "string"},
+    {"name": "statistic", "type": "string"},
+    {"name": "unit", "type": "string"},
+    {"name": "dimensions", "type": {"type": "map", "values": "string"}},
+    {"name": "value", "type": ["null", "double"], "default": null},
+    {"name": "sample_count", "type": "long"}
+  ]
+}

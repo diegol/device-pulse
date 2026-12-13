@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "Runbook",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "rule_id", "type": "string"},
+    {"name": "title", "type": "string"},
+    {"name": "content", "type": "string"},
+    {"name": "recommended_actions", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "document_links", "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "device_state_conditions", "type": "string"},
+    {"name": "alarm_state_conditions", "type": "string"},
+    {"name": "alarm_history_conditions", "type": "string"}
+  ]
+}

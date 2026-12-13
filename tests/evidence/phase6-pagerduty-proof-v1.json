@@ -1,0 +1,35 @@
+{
+  "proof": "phase6-pagerduty-connector",
+  "recorded_at": "2026-12-12T22:10:00Z",
+  "implementation": "pagerduty-connector/ Python consumer per ADR-0001: client.py (Events API v2, bounded retry, retryable 408/409/429/5xx, permanent 4xx stops), dedupe.py (sqlite durable (event_id,target,action) store), consumer.py (per-target fan-out, failure_record), stub.py (local Events API stub with --fail-code/--timeout-s injection), 13 offline tests",
+  "deployed": "terraform/phase6/pipeline: alerts.delivery-failures (6p, delete, 30d) + key/value Avro subjects BACKWARD, prevent_destroy — 5 resources",
+  "live_runs": [
+    {
+      "run": "baseline real events",
+      "input": "88 real alerts.events records, all notify=[]",
+      "result": "0 delivered, 0 failed, 88 skipped — notify=[] skipped observably (gate 4)"
+    },
+    {
+      "run": "trigger/resolve delivery",
+      "input": "2 synthetic test events (OK->ALARM, ALARM->OK, notify=[pd-poc], device dev-p6test, approved publication)",
+      "result": "2 delivered — stub log shows POST /v2/enqueue trigger with payload (summary, source=dev-p6test, severity, custom_details) and resolve with same-format dedup_key; dedup_key = event_id (gates 1)"
+    },
+    {
+      "run": "replay dedupe",
+      "input": "identical second pass, same dedupe db",
+      "result": "2 deduplicated, 0 new stub calls — sqlite dedupe survived across runs (gate 2)"
+    },
+    {
+      "run": "failure path",
+      "input": "same 2 events against stub --fail-code 500 (and initial dead-endpoint), fresh dedupe db",
+      "result": "2 failed after 3 bounded attempts; 2 records on alerts.delivery-failures with failed_targets JSON (target, action, attempts=3, URLError/HTTP 500 error context) (gate 3)"
+    }
+  ],
+  "notes": [
+    "delivery evidence comes from the API/stub response, not Kafka commits",
+    "no real PagerDuty account — stub proves mapping/dedupe/retry/failure-path; first run against a real PD test service remains a pre-production gate (spec open question)",
+    "alerts.events device_id read from dimensions.device_id (top-level field absent from value schema)",
+    "routing keys passed via --targets JSON / env, never logged or tracked"
+  ],
+  "gaps": ["real PD auth/rate-limit/dedup-key semantics", "cooldown/storm policy", "replay horizon for dedupe store pruning", "continuous tail mode"]
+}

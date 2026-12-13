@@ -1,0 +1,65 @@
+{
+  "seed_version": "v1",
+  "target": {
+    "database": "runbook_simulator",
+    "schema": "runbook_source",
+    "table": "runbooks"
+  },
+  "source_row_manifest": [
+    {
+      "runbook_id": "cpu-thermal",
+      "rule_id": "t-1-cpu-avg-greater-90-1-min",
+      "title": "High CPU with thermal evidence",
+      "content": "Inspect cooling and correlate the thermal alarm before selecting an operational response.",
+      "recommended_actions": ["Check cooling and ventilation"],
+      "document_links": ["https://www.postgresql.org/docs/current/monitoring-stats.html"],
+      "device_state_conditions": {"all": [{"metric_name": "ambient_temp", "unit": "celsius", "op": "gt", "value": 40, "max_age_ms": 300000}]},
+      "alarm_state_conditions": {"all": [{"rule_id": "t-1-disk_space_used-avg-greater-95-1-min", "state": "ALARM", "max_age_ms": 300000}]},
+      "alarm_history_conditions": {"all": []}
+    },
+    {
+      "runbook_id": "cpu-memory",
+      "rule_id": "t-1-cpu-avg-greater-90-1-min",
+      "title": "High CPU with memory pressure",
+      "content": "Inspect processes that consume CPU and memory together.",
+      "recommended_actions": ["Inspect process CPU and memory use", "Correlate recent device changes"],
+      "document_links": ["https://www.postgresql.org/docs/current/using-explain.html"],
+      "device_state_conditions": {"all": [{"metric_name": "memory", "unit": "percent", "op": "gte", "value": 90, "max_age_ms": 300000}]},
+      "alarm_state_conditions": {"all": [{"rule_id": "t-1-memory-avg-greater-85-1-min", "state": "ALARM", "max_age_ms": 300000}]},
+      "alarm_history_conditions": {"all": []}
+    },
+    {
+      "runbook_id": "cpu-recurring",
+      "rule_id": "t-1-cpu-avg-greater-90-1-min",
+      "title": "Recurring CPU alarm",
+      "content": "Review recurring CPU alarm transitions alongside prior incident notes.",
+      "recommended_actions": ["Review recurring CPU incidents"],
+      "document_links": ["https://www.postgresql.org/docs/current/monitoring-stats.html"],
+      "device_state_conditions": {"all": []},
+      "alarm_state_conditions": {"all": []},
+      "alarm_history_conditions": {"all": [{"rule_id": "t-1-cpu-avg-greater-90-1-min", "from_state": "OK", "to_state": "ALARM", "lookback_ms": 3600000, "min_count": 3}]}
+    },
+    {
+      "runbook_id": "memory-pressure",
+      "rule_id": "t-1-memory-avg-greater-85-1-min",
+      "title": "Current memory pressure",
+      "content": "Inspect current memory consumers and related device evidence.",
+      "recommended_actions": ["Inspect process memory use"],
+      "document_links": ["https://www.postgresql.org/docs/current/runtime-config-resource.html"],
+      "device_state_conditions": {"all": [{"metric_name": "memory", "unit": "percent", "op": "gte", "value": 90, "max_age_ms": 300000}]},
+      "alarm_state_conditions": {"all": [{"rule_id": "t-1-memory-avg-greater-85-1-min", "state": "ALARM", "max_age_ms": 300000}]},
+      "alarm_history_conditions": {"all": []}
+    },
+    {
+      "runbook_id": "memory-recurring",
+      "rule_id": "t-1-memory-avg-greater-85-1-min",
+      "title": "Recurring memory alarm",
+      "content": "Review repeated memory incidents before selecting an operational response.",
+      "recommended_actions": ["Review memory incident history", "Correlate recent device changes"],
+      "document_links": ["https://www.postgresql.org/docs/current/routine-vacuuming.html"],
+      "device_state_conditions": {"all": []},
+      "alarm_state_conditions": {"all": []},
+      "alarm_history_conditions": {"all": [{"rule_id": "t-1-memory-avg-greater-85-1-min", "from_state": "OK", "to_state": "ALARM", "lookback_ms": 3600000, "min_count": 3}]}
+    }
+  ]
+}

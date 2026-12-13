@@ -1,0 +1,28 @@
+{
+  "proof": "alerts.recent materialization (evaluator ADR-0007)",
+  "recorded_at": "2026-12-12T23:05:00Z",
+  "implementation": "alerts-recent/ Python projector: consumes alerts.events, folds each event into a per-device deque(100) ordered by evaluated_at (newest-first, late events sorted in, duplicate event_ids ignored), upserts alerts.recent. 7 offline tests pass.",
+  "flink_path_attempted_and_rejected": {
+    "v1": "phase2-recent-v1 FAILED at provisioning: COLLECT produces MULTISET<ROW<...>>, sink requires ARRAY<ROW<...>> — incompatible column types",
+    "v2": "phase2-recent-v2 FAILED at provisioning: CAST(MULTISET -> ARRAY<ROW>) rejected at SQL validation — CC Flink has no multiset->array cast",
+    "conclusion": "CC Flink cannot express the contracted ARRAY<ROW> per-device list nor newest-first ordering; writer moved to Python projector per ADR-0007 amendment. Failed statements removed from state (provisioning-failed orphans)."
+  },
+  "deployed": {
+    "topic": "alerts.recent — 6 partitions, compact (terraform/phase0/pipeline)",
+    "subjects": "alerts.recent-key + alerts.recent-value, Avro, BACKWARD, prevent_destroy (terraform/phase2/pipeline schemas.tf)",
+    "format": "phase2-recent-format-v1 ALTER TABLE SET key/value.format avro-registry, value.fields-include except-key"
+  },
+  "live_run": {
+    "input": "90 alerts.events records replayed (bounded earliest consume)",
+    "folded": "90 events across 67 devices",
+    "written": "67 alerts.recent upserts",
+    "verified": "device p2raw-b9007d19d1e2-case: 3 events newest-first (21:01:53.506 cpu ALARM, .504 disk ALARM, .504 memory ALARM); item projection carries contract fields only (event_id, rule_id, from_state, to_state, reason_code, evaluated_at, metric_name, severity, observed_value); updated_at = newest evaluated_at"
+  },
+  "contract_notes": [
+    "newest-first ordering by evaluated_at enforced, including late-arriving events inserted at sorted position (test_late_event_sorted_in_middle)",
+    "cap 100 enforced with stale-drop (test_cap_100_drops_oldest)",
+    "device_id taken from record key, dimensions fallback",
+    "duplicate event_ids ignored — at-least-once replay safe"
+  ],
+  "gaps": ["continuous --follow operation untested", "tombstone path (device retirement) unexercised", "replay produces identical state (idempotent) — verified implicitly by dedupe test but not re-run live"]
+}

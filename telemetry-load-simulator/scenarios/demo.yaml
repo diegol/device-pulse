@@ -1,0 +1,68 @@
+seed: 42
+duration: 30m                # scenario length
+
+clock:
+  mode: accelerated
+  speedup: 60                # 1 scenario-minute per real second
+
+fleet:
+  devices: 50
+  tenant_id: t-demo
+  device_types: [opt, indoor]
+  site_tags: [outdoor, metro]
+  emit_interval_seconds: 60
+
+metrics:
+  - name: memory
+    unit: percent
+    profile: random_walk
+    base: 55
+    noise: 3
+    bounds: [5, 99]
+  - name: cpu
+    unit: percent
+    profile: sine
+    base: 40
+    amplitude: 25
+    period_seconds: 3600
+    noise: 1
+  - name: disk_space
+    unit: percent
+    profile: drift
+    base: 60
+    drift_per_hour: 0.5
+    bounds: [0, 100]
+
+anomalies:
+  - type: sustained_breach
+    metric: memory
+    value: 97
+    selector: {site_tag: outdoor, pct: 10}
+    start: "T+05:00"
+    duration: "20m"
+
+  - type: silence
+    selector: {pct: 2}
+    start: "T+15:00"
+    duration: "10m"
+
+  - type: seq_gap
+    selector: {pct: 4}
+    every: "5m"
+    skip: 3
+    duration: "25m"
+
+  - type: out_of_order
+    selector: {pct: 5}
+    delay_seconds: 180
+    duration: "25m"
+
+  - type: burst
+    selector: {pct: 3}
+    every: "10m"
+    backlog_samples: 12
+    duration: "25m"
+
+  - type: malformed
+    rate_per_minute: 0.2
+    duration: "30m"

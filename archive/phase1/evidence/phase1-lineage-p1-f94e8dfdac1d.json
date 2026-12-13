@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "purpose": "Approved 20-record run with explicitly named dashboard readers active",
+  "run": "p1-f94e8dfdac1d",
+  "validator_group_id": "telemetry-ingest-validator-lineage-p1-f94e8dfdac1d",
+  "raw_records": 20,
+  "remaining_publication_budget": 0,
+  "validator_summary": {"consumed": 20, "validated": 20, "late": 0, "dlq": 0, "dropped": 0},
+  "aggregate_groups_verified": 5,
+  "coverage": ["raw-to-aggregate", "arithmetic", "metric/tenant/app isolation", "Avro key/value"],
+  "not_covered": ["closed-window late routing", "recovery/replay acceptance", "load/cost", "multi-device isolation"],
+  "producer_warning": "Initialization PID acquisition retry recovered; run completed successfully without manual replay",
+  "base_writer_final_phase": "STOPPED",
+  "base_writer_updated_at": "2026-12-12T09:17:57.577463Z",
+  "late_proof_final_phase": "STOPPED",
+  "late_proof_updated_at": "2026-12-12T06:50:17.907024Z",
+  "validator_final_state": "Exited normally after 20 events",
+  "dashboard_health": "ok",
+  "dashboard_left_running": true,
+  "deployment": "Only base stopped flag changed in place; zero additions or destroys",
+  "corrected_late_sql_deployed": false,
+  "lineage_evidence": "User screenshot shows telemetry-dashboard-t... consuming raw, validated, aggregate, late and DLQ topics; user confirmed dashboard explains previously unnamed reads."
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "p4cdc-real",
+  "status": "passed",
+  "date": "2026-12-12",
+  "note": "Real PostgreSQL 16 -> Debezium 2.7 (pgoutput) -> runbooks.cdc -> materializer -> runbooks/runbooks.quarantine end-to-end proof. Landing topic also retained the earlier fixture run p4rb-e76ee4246455, so counts cover both.",
+  "stack": {
+    "docker": "Docker Desktop 29.4.3 via WSL (docker.exe); compose files run from Windows-side path C:\\Users\\diego\\runbook-sim-deploy",
+    "postgres": "postgres:16.4-alpine, publication runbooks_pub on runbook_source.runbooks, role runbook_replicator",
+    "connect": "confluentinc/cp-kafka-connect + debezium-connector-postgres:2.7.3.Final (debezium/connect lacks Confluent AvroConverter)",
+    "connector_name": "runbook-source-connector",
+    "schema_history_topic": "runbooks.schema-changes.runbook_source"
+  },
+  "simulator_operations": {
+    "insert": "disk-capacity (op committed on first run before simulator crashed on missing YAML dep; rerun deduped)",
+    "update": "memory-pressure device_state_conditions gte 92 (committed by second run)",
+    "delete": "cpu-recurring (committed by second run)"
+  },
+  "landing_runbooks_cdc": {
+    "records_observed_first_inspection": 16,
+    "ops_seen": ["r", "c", "u", "d", "kafka-tombstone"],
+    "notes": "Snapshot r records emitted at high LSNs (snapshot ran during earlier failed connector attempts and was re-executed); c/u/d streamed from scenario mutations; delete produced Debezium envelope + Kafka tombstone."
+  },
+  "materializer_stats_full_topic_from_earliest": {
+    "consumed": 20,
+    "upserted": 9,
+    "tombstoned": 1,
+    "ignored": 9,
+    "quarantined": 1,
+    "errors": 0
+  },
+  "runbooks_latest_state": {
+    "cpu-thermal": "cpu-high",
+    "cpu-memory": "cpu-high",
+    "memory-pressure": "memory-high (device_state_conditions gte 92 -> real update won over fixture/seed values)",
+    "memory-recurring": "memory-high",
+    "disk-capacity": "disk-high (from real Debezium insert)",
+    "cpu-recurring": "TOMBSTONE (from real Debezium delete)"
+  },
+  "quarantine": [
+    {
+      "key": {"key": "rogue"},
+      "error_type": "UNSUPPORTED_OP",
+      "source": "earlier fixture run (retained in topic)"
+    }
+  ],
+  "connector_setup_corrections": {
+    "key_field_router_props_removed": "ByLogicalTableRouter rejected key.field.* since runbook_id is already the PK key",
+    "landing_schema_v2": "Hand-authored approximation replaced with exact Debezium 2.7 envelope (runbooks.cdc namespace, io.debezium.data.Json fields, ts_us/ts_ns, nullable lsn); registered as schema v2 with aliases for BACKWARD",
+    "heartbeat_disabled": "__debezium-heartbeat.runbooks topic/subjects not provisioned; heartbeat.interval.ms removed (contract marks heartbeat optional)"
+  },
+  "remaining_gaps": [
+    "ordinary connector restart continuity, replication slot/publication lifecycle",
+    "retained-WAL limits, replay convergence, broader recovery behavior",
+    "first scenario execution required manual recovery after a partial commit"
+  ]
+}

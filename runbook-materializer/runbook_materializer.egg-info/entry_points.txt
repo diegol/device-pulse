@@ -1,0 +1,2 @@
+[console_scripts]
+runbook-materialize = runbook_materializer.cli:main

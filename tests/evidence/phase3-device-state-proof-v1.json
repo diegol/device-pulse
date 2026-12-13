@@ -1,0 +1,8 @@
+{
+  "run_id": "p3ds-8a9e5a22e4f4",
+  "status": "failed",
+  "budget": 4,
+  "published": 0,
+  "kafka_publications": 0,
+  "error": "RuntimeError: validator exited before readiness"
+}

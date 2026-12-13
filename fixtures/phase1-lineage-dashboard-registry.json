@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "run_id": "p1-f94e8dfdac1d",
+  "validator_group_id": "telemetry-ingest-validator-lineage-p1-f94e8dfdac1d",
+  "devices": [
+    {
+      "tenant_id": "tenant-a",
+      "device_id": "p1-f94e8dfdac1d",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    },
+    {
+      "tenant_id": "tenant-b",
+      "device_id": "p1-f94e8dfdac1d",
+      "site_id": "poc-site",
+      "device_type": "opt",
+      "site_tag": "outdoor"
+    }
+  ]
+}

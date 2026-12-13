@@ -1,0 +1,131 @@
+# runbook-load-simulator local stack (Phase 4).
+# Requires: Docker; Confluent Cloud creds via env (KAFKA_*, SCHEMA_REGISTRY_*)
+# and DB_CONNECT_* vars for the connector registration step.
+# Source-only mode: `docker compose --profile source-only up postgres`
+name: runbook-load-simulator
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    profiles: ["source-only", "cdc"]
+    environment:
+      POSTGRES_DB: runbook_simulator
+      POSTGRES_USER: simulator_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD}
+      RUNBOOK_REPLICATOR_PASSWORD: ${RUNBOOK_REPLICATOR_PASSWORD:?set RUNBOOK_REPLICATOR_PASSWORD}
+      # Logical replication for pgoutput; also set via init script for clarity.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    # Restricted local binding only (spec: no public database exposure)
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simulator_admin -d runbook_simulator"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [runbook-local]
+
+  simulator:
+    image: python:3.12-slim
+    profiles: ["source-only", "cdc"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    working_dir: /app
+    volumes:
+      - ..:/app:ro
+      - simulator-out:/out
+    environment:
+      RUNBOOK_DB_DSN: postgresql://simulator_admin:${POSTGRES_ADMIN_PASSWORD}@postgres:5432/runbook_simulator
+    # run: docker compose --profile cdc run --rm simulator \
+    #        runbook-sim --dsn $RUNBOOK_DB_DSN seed --seed seeds/v1-runbooks-seed.json
+    # Deps are installed at container start (image is python:3.12-slim).
+    command: ["sh", "-c", "pip install -q 'psycopg[binary]>=3.1' pyyaml && python -m runbook_sim.cli --help"]
+    networks: [runbook-local]
+
+  connect:
+    # cp-kafka-connect ships the Confluent AvroConverter; debezium/connect
+    # does not. The Debezium PostgreSQL plugin is installed via confluent-hub
+    # at container start (first start downloads the plugin once).
+    image: confluentinc/cp-kafka-connect:7.8.0
+    profiles: ["cdc"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Debezium plugin archive is fetched from Maven Central (confluent-hub
+    # does not publish this component ID for the pinned version).
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        if [ ! -d /usr/share/confluent-hub-components/debezium-connector-postgresql ]; then
+          curl -fsSL -o /tmp/debezium-pg.tar.gz \
+            https://repo1.maven.org/maven2/io/debezium/debezium-connector-postgres/2.7.3.Final/debezium-connector-postgres-2.7.3.Final-plugin.tar.gz
+          mkdir -p /usr/share/confluent-hub-components/debezium-connector-postgresql
+          tar -xzf /tmp/debezium-pg.tar.gz -C /usr/share/confluent-hub-components/debezium-connector-postgresql --strip-components=1
+        fi
+        exec /etc/confluent/docker/run
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: ${BOOTSTRAP_SERVERS:?set BOOTSTRAP_SERVERS}
+      CONNECT_GROUP_ID: runbook-simulator-connect
+      # Worker state topics provisioned by runbook-ingestion Terraform
+      CONNECT_CONFIG_STORAGE_TOPIC: runbooks.connect.configs
+      CONNECT_OFFSET_STORAGE_TOPIC: runbooks.connect.offsets
+      CONNECT_STATUS_STORAGE_TOPIC: runbooks.connect.status
+      CONNECT_REST_ADVERTISED_HOST_NAME: connect
+      CONNECT_REST_PORT: "8083"
+      CONNECT_LISTENERS: http://0.0.0.0:8083
+      # Cloud SASL — CONNECT_* vars become worker properties.
+      CONNECT_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_SASL_MECHANISM: PLAIN
+      CONNECT_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_API_KEY:?}" password="${KAFKA_API_SECRET:?}";
+      # Connector clients do not inherit worker SASL — set explicit
+      # producer/consumer/admin overrides for Confluent Cloud.
+      CONNECT_PRODUCER_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_PRODUCER_SASL_MECHANISM: PLAIN
+      CONNECT_PRODUCER_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_API_KEY}" password="${KAFKA_API_SECRET}";
+      CONNECT_CONSUMER_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_CONSUMER_SASL_MECHANISM: PLAIN
+      CONNECT_CONSUMER_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_API_KEY}" password="${KAFKA_API_SECRET}";
+      CONNECT_ADMIN_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_ADMIN_SASL_MECHANISM: PLAIN
+      CONNECT_ADMIN_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_API_KEY}" password="${KAFKA_API_SECRET}";
+      CONNECT_KEY_CONVERTER: io.confluent.connect.avro.AvroConverter
+      CONNECT_VALUE_CONVERTER: io.confluent.connect.avro.AvroConverter
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL:?}
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: ${SCHEMA_REGISTRY_API_KEY:?}:${SCHEMA_REGISTRY_API_SECRET:?}
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: ${SCHEMA_REGISTRY_API_KEY}:${SCHEMA_REGISTRY_API_SECRET}
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONNECT_KEY_CONVERTER_AUTO_REGISTER_SCHEMAS: "false"
+      CONNECT_VALUE_CONVERTER_AUTO_REGISTER_SCHEMAS: "false"
+      CONNECT_KEY_CONVERTER_USE_LATEST_VERSION: "true"
+      CONNECT_VALUE_CONVERTER_USE_LATEST_VERSION: "true"
+    ports:
+      - "127.0.0.1:58083:8083"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8083/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    networks: [runbook-local]
+
+volumes:
+  postgres-data:
+  simulator-out:
+
+networks:
+  runbook-local:

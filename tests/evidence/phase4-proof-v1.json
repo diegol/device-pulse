@@ -1,0 +1,67 @@
+{
+  "run_id": "p4rb-e76ee4246455",
+  "status": "passed",
+  "budget": 11,
+  "note": "landing fixture stands in for Debezium (no Docker); real-CDC hop unproven",
+  "published": 11,
+  "materializer_log": [
+    "materializer ready: initial partition positions resolved",
+    "materializer summary: {'consumed': 11, 'upserted': 7, 'tombstoned': 1, 'ignored': 2, 'quarantined': 1, 'errors': 0}"
+  ],
+  "materializer_stats": {
+    "consumed": 11,
+    "upserted": 7,
+    "tombstoned": 1,
+    "ignored": 2,
+    "quarantined": 1,
+    "errors": 0
+  },
+  "runbooks": {
+    "cpu-thermal": {
+      "tombstone": false,
+      "rule_id": "cpu-high",
+      "title": "High CPU with thermal evidence"
+    },
+    "cpu-memory": {
+      "tombstone": false,
+      "rule_id": "cpu-high",
+      "title": "High CPU with memory pressure"
+    },
+    "cpu-recurring": {
+      "tombstone": true,
+      "rule_id": null,
+      "title": null
+    },
+    "disk-capacity": {
+      "tombstone": false,
+      "rule_id": "disk-high",
+      "title": "Disk capacity trending high"
+    },
+    "memory-pressure": {
+      "tombstone": false,
+      "rule_id": "memory-high",
+      "title": "Current memory pressure"
+    },
+    "memory-recurring": {
+      "tombstone": false,
+      "rule_id": "memory-high",
+      "title": "Recurring memory alarm"
+    }
+  },
+  "quarantine": [
+    {
+      "key": {
+        "key": "rogue"
+      },
+      "value": {
+        "error_type": "UNSUPPORTED_OP",
+        "error_detail": "op 'x' is not one of ['c', 'd', 'r', 'u']",
+        "source_topic": "runbooks.cdc",
+        "source_partition": 4,
+        "source_offset": 3,
+        "failed_at_ms": 1797079875407,
+        "payload": "{\"before\": null, \"after\": {\"runbook_id\": \"rogue\", \"rule_id\": \"disk-high\", \"title\": \"Disk capacity trending high\", \"content\": \"Inspect volume growth and retention before selecting cleanup actions.\", \"recommended_actions\": [\"Check largest consumers\", \"Verify retention jobs\"], \"document_links\": [\"https://example.test/disk-runbook\"], \"device_state_conditions\": \"{\\\"all\\\": [{\\\"metric_name\\\": \\\"disk_space_used\\\", \\\"unit\\\": \\\"percent\\\", \\\"op\\\": \\\"gte\\\", \\\"value\\\": 95, \\\"max_age_ms\\\": 300000}]}\", \"alarm_state_conditions\": \"{\\\"all\\\": []}\", \"alarm_history_conditions\": \"{\\\"all\\\": []}\"}, \"source\": {\"version\": \"2.7.3\", \"connector\": \"postgresql\", \"name\": \"runbook-simulator\", \"ts_ms\": 1797079865219, \"snapshot\": \"false\", \"db\": \"runbook_simulator\", \"sequence\": \"[908, 1]\", \"schema\": \"runbook_source\", \"table\": \"runbooks\", \"txId\": 800, \"lsn\": 908, \"xmin\": null}, \"op\": \"x\", \"ts_ms\": 1797079865219, \"transaction\": null}"
+      }
+    }
+  ]
+}

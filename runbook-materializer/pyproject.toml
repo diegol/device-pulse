@@ -1,0 +1,18 @@
+[project]
+name = "runbook-materializer"
+version = "0.1.0"
+description = "Map Debezium runbooks.cdc envelopes into normalized runbooks + quarantine"
+requires-python = ">=3.10"
+dependencies = [
+    "confluent-kafka[avro]>=2.4,<3",
+]
+
+[project.scripts]
+runbook-materialize = "runbook_materializer.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["runbook_materializer*"]

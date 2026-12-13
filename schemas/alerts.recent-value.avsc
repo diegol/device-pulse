@@ -1,0 +1,22 @@
+{
+  "type": "record", "name": "RecentAlertEvents", "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "device_id", "type": "string"},
+    {"name": "updated_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "events", "type": {"type": "array", "items": {
+      "type": "record",
+      "name": "RecentEventItem",
+      "fields": [
+        {"name": "event_id", "type": "string"},
+        {"name": "rule_id", "type": "string"},
+        {"name": "from_state", "type": "string"},
+        {"name": "to_state", "type": "string"},
+        {"name": "reason_code", "type": "string"},
+        {"name": "evaluated_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+        {"name": "metric_name", "type": "string"},
+        {"name": "severity", "type": "string"},
+        {"name": "observed_value", "type": ["null", "double"], "default": null}
+      ]
+    }}}
+  ]
+}

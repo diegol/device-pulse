@@ -1,0 +1,58 @@
+{
+  "run_id": "p3conn-live",
+  "status": "passed",
+  "date": "2026-12-12",
+  "note": "device-connectivity-monitor per ADR-0001 (Python periodic scan); timestamp_field=ingested_at for the live run.",
+  "tick_runs": [
+    {
+      "tick": 1,
+      "prior_states": 0,
+      "devices": 2,
+      "emitted": [
+        "dev-00000 CONNECTED->SILENT (last_contact 1797079089741)",
+        "p2raw-09b8cf5cf2f3-case CONNECTED->SILENT (last_contact 1797077442610)"
+      ]
+    },
+    {
+      "tick": 2,
+      "input": "fresh dev-00000 device.state reading published (ingested_at=now)",
+      "prior_states": 2,
+      "emitted": ["dev-00000 SILENT->CONNECTED (last_contact 1797107597447)"]
+    },
+    {
+      "tick": 3,
+      "input": "none — restart dedupe check",
+      "prior_states": 2,
+      "emitted": []
+    }
+  ],
+  "final_state": {
+    "device.connectivity": {
+      "dev-00000": "CONNECTED",
+      "p2raw-09b8cf5cf2f3-case": "SILENT"
+    },
+    "device.connectivity.events": [
+      "connectivity|dev-00000|CONNECTED->SILENT|1797079089741|300000",
+      "connectivity|dev-00000|SILENT->CONNECTED|1797107597447|300000",
+      "connectivity|p2raw-09b8cf5cf2f3-case|CONNECTED->SILENT|1797077442610|300000"
+    ]
+  },
+  "gates_verified": [
+    "connected->silent on threshold breach (300000ms)",
+    "silent->connected on fresh reporting",
+    "last_contact = max across metric rows",
+    "restart rebuild dedupes (tick 3 emitted nothing)",
+    "deterministic event_id, transition evidence (threshold, evaluated_at, metric_count, timestamp_field)"
+  ],
+  "deployed": {
+    "topics": ["device.connectivity (6p, compact)", "device.connectivity.events (6p, delete 30d)"],
+    "subjects": ["device.connectivity-key/value", "device.connectivity.events-key/value"],
+    "terraform": "terraform/phase3/pipeline — 10 resources, BACKWARD, prevent_destroy"
+  },
+  "offline_tests": "10 passed",
+  "gaps": [
+    "ts_device vs ingested_at authoritative-timestamp open question (flag supports both)",
+    "per-device thresholds, flap/hysteresis budget, continuous tail mode",
+    "decommission tombstones, device.connectivity.events contract is implementation-defined (docs say pending)"
+  ]
+}

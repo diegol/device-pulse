@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "DeliveryFailureKey",
+  "namespace": "com.invenco.telemetry",
+  "fields": [
+    {"name": "event_id", "type": "string"}
+  ]
+}
