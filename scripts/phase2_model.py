@@ -71,7 +71,7 @@ def evaluate(records, previous=None):
         before = remembered.get(identity, "INSUFFICIENT_DATA")
         if before != state:
             event_id = "|".join(["alert-transition-v2", rule, device, timestamp_text(start), timestamp_text(end), before, state])
-            events.append(shared | dict(event_id=event_id, from_state=before, to_state=state,
+            events.append(shared | dict(event_id=event_id, tenant_id="t-1", from_state=before, to_state=state,
                                         reason_code="THRESHOLD_BREACHED" if state == "ALARM" else "THRESHOLD_CLEARED",
                                         evaluated_at=end, notify=[]))
         remembered[identity] = state

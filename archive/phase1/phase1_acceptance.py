@@ -47,7 +47,7 @@ def main():
         "url": os.environ["SCHEMA_REGISTRY_URL"],
         "basic.auth.user.info": os.environ["SCHEMA_REGISTRY_API_KEY"] + ":" + os.environ["SCHEMA_REGISTRY_API_SECRET"],
     })
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     serializer = AvroSerializer(sr, (root / "telemetry-load-simulator/schemas/telemetry_metric.avsc").read_text(),
                                 conf={"auto.register.schemas": False, "use.latest.version": True})
     deserialize = AvroDeserializer(sr)

@@ -51,10 +51,10 @@ customers whose devices degrade silently until someone investigates.
 ## Confluent features used
 
 - Kafka + Schema Registry: framed Avro topics, provisioned by Terraform
-  (`schemas/phase*/`)
+  (`schemas/`)
 - Streaming Agents / `ML_PREDICT`: claude-sonnet-4-6 via Confluent Managed
-  Inference, running live inside a Flink statement (`sql/phase8/`)
-- Flink SQL for windowed aggregation, rule evaluation and dedupe (`sql/phase*/`)
+  Inference, running live inside a Flink statement (`sql/`)
+- Flink SQL for windowed aggregation, rule evaluation and dedupe (`sql/`)
 - Confluent MCP (RTCE): the model calls `queryData` mid-inference
 - Lightning Tables serving latest-per-key state over five topics
 
@@ -110,7 +110,7 @@ metrics:                            # read by the controller → Flink statement
     statistics: [max]
 ```
 
-- **`sql/phase1/`** — Flink TUMBLE-window aggregation → `metrics.aggregated`
+- **`archive/phase1/sql/`** — retired: Flink TUMBLE-window aggregation → `metrics.aggregated`
 
 ```json
 {
@@ -150,7 +150,7 @@ rules:                              # read by the controller → Flink statement
     threshold: "> 90"
 ```
 
-- **`sql/phase2/`** — Flink alert-rule evaluation → `alerts.state`, `alerts.events`
+- **`sql/` (alerts-*)** — Flink alert-rule evaluation → `alerts.state`, `alerts.events`
 - **`alerts-recent/`** — last-100-events-per-device → compacted `alerts.recent`
 
 ```json
@@ -223,7 +223,7 @@ a structured, deduped diagnosis per device.
 }
 ```
 
-- **`sql/phase8/`** — `diagnosis_llm` + `diagnosis-pipeline`: `ML_PREDICT` over RTCE MCP → `diagnostics.events`, deduped → `diagnostics.device`
+- **`sql/` (diagnosis-*)** — `diagnosis_llm` + `diagnosis-pipeline`: `ML_PREDICT` over RTCE MCP → `diagnostics.events`, deduped → `diagnostics.device`
 - **`diagnosis-agent/`** — trigger producer + pipeline support
 
 ### Confluent MCP
@@ -295,7 +295,7 @@ a clean checkout.
 
 
 ```bash
-bash scripts/verify_phase1.sh        # offline suites + TF validate/mocks, no CC calls
+bash archive/phase1/verify_phase1.sh # retired phase-1 suite (kept for history)
 terraform -chdir=terraform/phase1/pipeline validate
 (cd telemetry-ingest-validator && .venv/bin/python -m pytest -q tests)
 (cd telemetry-load-simulator && .venv/bin/python -m pytest -q tests)
@@ -374,11 +374,11 @@ FROM (SELECT e.*, r.response,
      LATERAL TABLE(ML_PREDICT('diagnosis_llm', e.prompt)) r) r;
 ```
 
-Full file: [`sql/phase8/diagnosis-pipeline.sql`](./sql/phase8/diagnosis-pipeline.sql)
+Full file: [`sql/diagnosis-pipeline.sql`](./sql/diagnosis-pipeline.sql)
 
 ### Avro schema — `alerts.events`
 
-The event contract that triggers every diagnosis (`schemas/phase2/`):
+The event contract that triggers every diagnosis (`schemas/`):
 
 ```json
 {

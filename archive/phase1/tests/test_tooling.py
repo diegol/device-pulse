@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_acceptance_registry_is_prepared_without_cloud(tmp_path):
     target = tmp_path / "registry.json"
-    subprocess.run([sys.executable, str(ROOT / "scripts/phase1_acceptance.py"),
+    subprocess.run([sys.executable, str(ROOT / "archive/phase1/phase1_acceptance.py"),
                     "--prepare-registry", str(target)], check=True)
     document = json.loads(target.read_text())
     assert document["version"] == 1
@@ -23,7 +23,7 @@ def test_acceptance_registry_is_prepared_without_cloud(tmp_path):
 
 @pytest.mark.parametrize("base_only", [False, True])
 def test_plan_uses_explicit_variables_and_removes_ambient_provider_credentials(monkeypatch, base_only):
-    spec = importlib.util.spec_from_file_location("phase1_plan", ROOT / "scripts/phase1_plan.py")
+    spec = importlib.util.spec_from_file_location("phase1_plan", ROOT / "archive/phase1/phase1_plan.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     state = {"values": {"root_module": {"resources": [
@@ -64,7 +64,7 @@ def test_plan_uses_explicit_variables_and_removes_ambient_provider_credentials(m
 
 @pytest.mark.parametrize("flags", [[], ["--enable-statements", "--start-aggregation", "--mappings-reviewed", "--late-proof"]])
 def test_base_writer_only_requires_retained_stopped_proof(flags):
-    result = subprocess.run([sys.executable, str(ROOT / "scripts/phase1_plan.py"), "--base-writer-only", *flags],
+    result = subprocess.run([sys.executable, str(ROOT / "archive/phase1/phase1_plan.py"), "--base-writer-only", *flags],
                             capture_output=True, text=True)
     assert result.returncode == 2
     assert "late proof paused" in result.stderr
@@ -72,7 +72,7 @@ def test_base_writer_only_requires_retained_stopped_proof(flags):
 
 def test_late_probe_inventory_matches_all_key_partitions():
     import zlib
-    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "scripts/phase1_late_proof.py")
+    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "archive/phase1/phase1_late_proof.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     document = module.inventory()
@@ -83,7 +83,7 @@ def test_late_probe_inventory_matches_all_key_partitions():
 
 
 def test_late_probe_refuses_exceeding_approved_budget():
-    result = subprocess.run([sys.executable, str(ROOT / "scripts/phase1_late_proof.py"),
+    result = subprocess.run([sys.executable, str(ROOT / "archive/phase1/phase1_late_proof.py"),
                              "--execute", "--registry", "not-read", "--validator-group", "test",
                              "--evidence", "not-written", "--budget", "81"], capture_output=True, text=True)
     assert result.returncode == 2
@@ -92,7 +92,7 @@ def test_late_probe_refuses_exceeding_approved_budget():
 
 def test_late_probe_imports_existing_client_helpers(monkeypatch):
     from ingest_validator import stream
-    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "scripts/phase1_late_proof.py")
+    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "archive/phase1/phase1_late_proof.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     def stop_before_clients():
@@ -107,7 +107,7 @@ def test_late_probe_allows_different_output_partition_counts(monkeypatch):
     import confluent_kafka
     import confluent_kafka.schema_registry.avro as avro
     from ingest_validator import stream
-    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "scripts/phase1_late_proof.py")
+    spec = importlib.util.spec_from_file_location("late_probe", ROOT / "archive/phase1/phase1_late_proof.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     class Consumer:
@@ -155,7 +155,7 @@ def test_flink_client_preserves_get_post_and_explicit_put(monkeypatch):
 
 
 def test_watermark_diagnostic_help_does_not_contact_cloud():
-    result = subprocess.run([sys.executable, str(ROOT / "scripts/phase1_watermark_diagnostic.py"), "--help"],
+    result = subprocess.run([sys.executable, str(ROOT / "archive/phase1/phase1_watermark_diagnostic.py"), "--help"],
                             capture_output=True, text=True)
     assert result.returncode == 0
     assert "--execute" in result.stdout
@@ -163,7 +163,7 @@ def test_watermark_diagnostic_help_does_not_contact_cloud():
 
 def test_watermark_stop_includes_optimistic_version_and_required_statement(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    spec = importlib.util.spec_from_file_location("watermark_diag_test", ROOT / "scripts/phase1_watermark_diagnostic.py")
+    spec = importlib.util.spec_from_file_location("watermark_diag_test", ROOT / "archive/phase1/phase1_watermark_diagnostic.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     statement = {"metadata": {"resource_version": "123"}, "spec": {
@@ -179,7 +179,7 @@ def test_acceptance_producer_and_reader_have_distinct_client_ids(monkeypatch, tm
     import confluent_kafka
     import confluent_kafka.schema_registry as registry
     import confluent_kafka.schema_registry.avro as avro
-    spec = importlib.util.spec_from_file_location("acceptance_ids", ROOT / "scripts/phase1_acceptance.py")
+    spec = importlib.util.spec_from_file_location("acceptance_ids", ROOT / "archive/phase1/phase1_acceptance.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     fixture = tmp_path / "registry.json"

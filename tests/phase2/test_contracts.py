@@ -13,7 +13,7 @@ SPEC.loader.exec_module(model)
 
 
 def schema(name):
-    return json.loads((ROOT / "schemas/phase2" / f"{name}.avsc").read_text())
+    return json.loads((ROOT / "schemas" / f"{name}.avsc").read_text())
 
 
 def roundtrip(name, record):
@@ -114,13 +114,13 @@ def test_managed_state_resume_differs_from_cold_replay():
 
 
 def test_sql_rules_and_explicit_insert_columns_match_contracts():
-    evaluation = (ROOT / "sql/phase2/alert-evaluations.sql").read_text()
-    input_sql = (ROOT / "sql/phase2/input-windows.sql").read_text()
+    evaluation = (ROOT / "sql/alert-evaluations.sql").read_text()
+    input_sql = (ROOT / "sql/input-windows.sql").read_text()
     for metric, threshold in model.THRESHOLDS.items():
         assert f"t-1-{metric}-avg-greater-{threshold}-1-min" in input_sql
     assert "JOIN" not in evaluation and "VALUES" not in evaluation
     for topic, filename in [("alerts.state", "alerts-state.sql"), ("alerts.events", "alerts-events.sql")]:
-        sql = (ROOT / "sql/phase2" / filename).read_text()
+        sql = (ROOT / "sql" / filename).read_text()
         columns = [c.strip().strip("`") for c in sql.split("(", 1)[1].split(")", 1)[0].split(",")]
         expected = {"key_" + f["name"] for f in schema(topic + "-key")["fields"]}
         expected.update(f["name"] for f in schema(topic + "-value")["fields"])
@@ -133,7 +133,7 @@ def test_sql_rules_and_explicit_insert_columns_match_contracts():
 
 
 def test_window_validation_and_dedupe_precede_alarm_evaluation():
-    sql = (ROOT / "sql/phase2/input-windows.sql").read_text()
+    sql = (ROOT / "sql/input-windows.sql").read_text()
     assert "TUMBLE(TABLE candidates, DESCRIPTOR(event_time), INTERVAL '1' SECOND)" in sql
     assert "COUNT(DISTINCT" in sql and "MIN(input_valid)" in sql
     assert "window_time AS event_time" in sql
@@ -146,12 +146,12 @@ def test_merged_rejection_key_precedes_value_fields_in_wire_order():
     key_names = [f["name"] for f in schema("alerts.evaluation-rejections-key")["fields"]]
     value_names = [f["name"] for f in schema("alerts.evaluation-rejections-value")["fields"]]
     assert value_names[:len(key_names)] == key_names
-    sql = (ROOT / "sql/phase2/alerts-rejections.sql").read_text()
+    sql = (ROOT / "sql/alerts-rejections.sql").read_text()
     assert "key_metric_name" not in sql and "key_device_id" not in sql
-    assert "'value.fields-include' = 'all'" in (ROOT / "sql/phase2/rejections-format-v2.sql").read_text()
+    assert "'value.fields-include' = 'all'" in (ROOT / "sql/rejections-format-v2.sql").read_text()
 
 
 def test_phase1_sql_is_not_replaced():
-    sql = (ROOT / "sql/phase1/aggregate-device-app-1m.sql").read_text()
+    sql = (ROOT / "archive/phase1/sql/aggregate-device-app-1m.sql").read_text()
     assert "INSERT INTO `metrics.aggregated`" in sql
     assert "metrics.aggregated.scalar" not in sql

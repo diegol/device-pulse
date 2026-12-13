@@ -13,7 +13,7 @@ def test_actual_case_and_lag_query_matches_reference(monkeypatch):
     records = [scalar_record(metric, device, minute, value)
                for device in ("one", "two") for metric, threshold in THRESHOLDS.items()
                for minute, value in enumerate([threshold, threshold + 1, threshold + 2, None, threshold - 1])]
-    sql = (ROOT / "sql/phase2/alert-evaluations.sql").read_text()
+    sql = (ROOT / "sql/alert-evaluations.sql").read_text()
     sql = re.sub(r"MAP\[(.*?)\]", r"json_object(\1)", sql, flags=re.DOTALL)
     sql = sql.replace("ARRAY_REMOVE(ARRAY[''], '')", "'[]'")
     with sqlite3.connect(":memory:") as database:
