@@ -79,7 +79,7 @@ Confluent connectors are used.
 Subsystem-level view: every box is a component, every wire label is a
 Kafka topic. Internal Flink statements and schemas are in the docs home.
 
-![System architecture](./architecture.png)
+![System architecture](./diagrams/architecture.png)
 
 ## Metrics & Alerting
 
