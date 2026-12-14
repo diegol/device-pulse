@@ -1,4 +1,4 @@
-# DevicePulse
+# DevicePulse — CloudWatch for IoT
 
 **Configurable metrics, alerts and agentic diagnosis for IoT fleets — agent + MCP + Lightning Tables on Confluent Cloud.**
 
@@ -37,14 +37,18 @@ customers whose devices degrade silently until someone investigates.
   - [Alerting](#alerting)
   - [Connectivity](#connectivity)
   - [Controller](#controller)
-- [AI Diagnosis](#ai-diagnosis)
+- [AI Diagnosis Agent](#ai-diagnosis-agent)
   - [Confluent MCP](#confluent-mcp)
   - [Lightning Tables](#lightning-tables)
   - [Runbooks](#runbooks)
   - [Dashboard](#dashboard)
+- [Repository layout](#repository-layout)
+- [Deploy & run](#deploy--run)
 - [Verified on real Confluent Cloud](#verified-on-real-confluent-cloud-env-61o2gj)
-- [Build & test (offline)](#build--test-offline)
-- [Appendix — Stream lineage](#appendix--stream-lineage)
+- [Build & test](#build--test)
+- [Roadmap](#roadmap)
+- [Appendix](#appendix)
+  - [Stream lineage](#stream-lineage)
   - [Flink query — `diagnosis-pipeline`](#flink-query--diagnosis-pipeline)
   - [Avro schema — `alerts.events`](#avro-schema--alertsevents)
 
@@ -171,7 +175,7 @@ rules:                              # read by the controller → Flink statement
 A device goes **SILENT** when `device.state` shows no report for more than
 `silence_threshold_seconds` (300s), and back to **CONNECTED** on the next
 report. Transitions are emitted once (dedupe on restart) to a compacted
-state topic and an append-only events topic.
+state topic and an append-only events topci.
 
 ![Connectivity monitor](./diagrams/device-connectivity-monitor.png)
 
@@ -202,7 +206,7 @@ statements:
     action: update
 ```
 
-## AI Diagnosis
+## AI Diagnosis Agent
 
 Each alert transition triggers a managed-inference model that pulls live
 context (device state, connectivity, recent alerts, matching runbooks)
@@ -263,10 +267,50 @@ into a compacted topic the **AI Diagnosis** agent can query by `rule_id`.
 ### Dashboard
 
 A local web dashboard on `:8599` reads the same Lightning Tables the agent
-uses, giving operators a live view of device state, connectivity, alerts and
+use, giving operators a live view of device state, connectivity, alerts and
 diagnostics.
 
 - **`telemetry-dashboard/`** — snapshot + tail readers over the served topics
+
+## Repository layout
+
+```
+sql/                          all Flink statements (aggregation, alert eval, diagnosis)
+schemas/                      Avro contracts per topic (key/value .avsc)
+terraform/phase*/             Confluent Cloud provisioning per phase
+scripts/                      plan/proof tooling — plans only, nothing mutates
+                              the live environment without explicit approval
+telemetry-load-simulator/     synthetic device events → telemetry.raw
+telemetry-ingest-validator/   validates raw → validated/device.state, rejects → DLQ
+alerts-recent/                last-100 events per device → alerts.recent
+connectivity-monitor/         CONNECTED↔SILENT transitions
+diagnosis-agent/              alert-transition trigger producer
+runbook-simulator/            local PostgreSQL→Debezium stack
+runbook-materializer/         CDC → compacted runbooks topic
+pagerduty-connector/          alert/diagnostic events → PagerDuty
+telemetry-dashboard/          local web UI on :8599
+fixtures/                     device registries for controlled test runs
+tests/evidence/               evidence JSON from live runs
+archive/                      retired phase-1 artifacts (kept for history)
+```
+
+## Deploy & run
+
+Prerequisites: Terraform, Python 3 per-service venvs, and a `credentials.env`
+at the repo root with the scoped Kafka/SR/Flink keys (git-ignored;
+`scripts/write-credentials-env.sh` generates it).
+
+1. **Provision cloud resources** — each phase has its own Terraform under
+   `terraform/phaseN/pipeline/`. The `scripts/phaseN_plan.py` helpers map
+   `credentials.env` into TF variables and produce a plan only; apply a
+   reviewed plan, never an unreviewed one.
+2. **Run the local services** — each service dir has its own `.venv`. For a
+   controlled ingest run: export a device registry from the simulator, start
+   the validator with `--device-registry fixtures/<file>.json`, then produce
+   with the simulator CLI.
+3. **Flink statements** — deployed through Terraform. Live runs (publishing
+   records, resuming Flink writers) require explicit approval; several proof
+   statements are deliberately retained in STOPPED state (see `AGENTS.md`).
 
 ## Verified on real Confluent Cloud (`env-61o2gj`)
 
@@ -288,24 +332,37 @@ evidence record. Highlights:
 Detailed per-phase status and evidence file names are in `AGENTS.md` and
 `tests/evidence/`.
 
-## Build & test (offline)
+## Build & test
 
-These checks run locally with no Confluent Cloud access — safe for CI or
-a clean checkout.
-
+Source `credentials.env` first — it holds the scoped Kafka/SR/Flink keys the
+live tooling uses.
 
 ```bash
-bash archive/phase1/verify_phase1.sh # retired phase-1 suite (kept for history)
-terraform -chdir=terraform/phase1/pipeline validate
+set -a; source credentials.env; set +a   # never print the values
+terraform -chdir=terraform/phase2/pipeline validate
 (cd telemetry-ingest-validator && .venv/bin/python -m pytest -q tests)
 (cd telemetry-load-simulator && .venv/bin/python -m pytest -q tests)
 ```
 
-Live runs require scoped credentials in `credentials.env` (git-ignored); never
-publish records or resume Flink writers without explicit approval — several
-proof statements are deliberately retained in STOPPED state.
+## Roadmap
 
-## Appendix — Stream lineage
+- **Ingestion**:
+  - MQTT source connector for device telemetry
+  - OpenTelemetry (OTel) input
+- **Alerts**:
+  - Anomaly detection over the aggregated series (`ML_DETECT_ANOMALIES`,
+    `ML_DETECT_ANOMALIES_ROBUST`, `AI_DETECT_ANOMALIES`)
+  - Composite alerts combining multiple metrics in one rule
+- **Controller**:
+  - `flink-statement-controller` deploying config changes as Flink
+    statements + Terraform without hand-editing SQL
+- **AI Diagnosis Agent**:
+  - Confluence as an additional documentation source for the agent
+  - Vector search (RAG) over runbooks and past diagnoses
+
+## Appendix
+
+### Stream lineage
 
 End-to-end lineage in the Confluent UI: `telemetry.validated` → Flink
 aggregation → `metrics.aggregated` → alert evaluation → `alerts.state` /
