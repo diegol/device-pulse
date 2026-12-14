@@ -4,7 +4,7 @@
 
 ## The problem
 
-We manage ~200K IoT devices running multiple applications, generating ~20K+
+We manage ~400K+ IoT devices running multiple applications, generating ~20K+
 telemetry data points per day. With this many devices we need a
 time-effective, reliable, cost-effective way to triage and solve device
 issues — which requires:
@@ -17,14 +17,14 @@ issues — which requires:
   events for downstream consumers
 - **Actionable diagnosis**: driven by alerts, device state, connectivity and
   other signals together with runbooks, telling what is happening to each
-  device using an agent, MCP and Lightning Tables
+  device using an agent, MCP and Lightning Talbes
 
 **Benefits**: faster triage through runbook-guided diagnosis, more coverage
 (every alert investigated, not just the ones an engineer has time for) and
 early detection before devices degrade silently.
 
 **Who's affected**: fleet operators triaging alerts by hand today, and the
-customers whose devices degrade silently until someone investigates.
+customers whose devices degrades silently until someone investigates.
 
 ## Index
 
