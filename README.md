@@ -93,6 +93,27 @@ and a trusted device registry before anything downstream sees them.
 - **`telemetry-load-simulator/`** — synthetic device events → `telemetry.raw`
 - **`telemetry-ingest-validator/`** — schema/shape validation + registry enrichment → `telemetry.validated`, `device.state`; rejects to `telemetry.dlq`
 
+A telemetry record — the same envelope shape lands on `telemetry.raw` and, once validated and enriched, on `telemetry.validated`:
+
+```json
+{
+  "event_id": "3f8a2c1e-9d4b-4e7a-b2c1-5f6e8d9a0b3c",
+  "device_id": "dev-7f3a2c",
+  "tenant_id": "t-1",
+  "site_id": "site-012",
+  "site_tag": "store-012",
+  "device_type": "edge-gateway",
+  "ts_device": 1765704000123,
+  "seq": 10241,
+  "labels": {"app": "pos-service"},
+  "conn": {"transport": "mqtt", "gateway": "gw-04"},
+  "location": {"lat": -36.8485, "lon": 174.7633},
+  "metric_name": "memory",
+  "metric_value": 82.4,
+  "unit": "percent"
+}
+```
+
 ### Metrics
 
 Flink aggregates the validated samples into windowed series. Dimensions,
@@ -157,6 +178,8 @@ rules:                              # read by the controller → Flink statement
 - **`sql/` (alerts-*)** — Flink alert-rule evaluation → `alerts.state`, `alerts.events`
 - **`alerts-recent/`** — last-100-events-per-device → compacted `alerts.recent`
 
+A state-transition record on `alerts.events` (one per rule evaluation result change):
+
 ```json
 {
   "event_id": "evt-9c41f2",
@@ -180,6 +203,8 @@ state topic and an append-only events topci.
 ![Connectivity monitor](./diagrams/device-connectivity-monitor.png)
 
 - **`connectivity-monitor/`** — CONNECTED→SILENT transitions → `device.connectivity`, `device.connectivity.events`
+
+A transition record on `device.connectivity.events` (one per CONNECTED↔SILENT change):
 
 ```json
 {
@@ -214,6 +239,8 @@ through the **Confluent MCP endpoint** over **Lightning Tables**, then writes
 a structured, deduped diagnosis per device.
 
 ![AI Diagnosis](./diagrams/device-diagnosis-agent.png)
+
+A diagnosis record on `diagnostics.device` (latest structured diagnosis per device):
 
 ```json
 {
